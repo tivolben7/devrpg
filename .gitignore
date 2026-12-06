@@ -1,0 +1,31 @@
+# Зависимости и сборки
+node_modules/
+dist/
+backend/vendor/
+backend/node_modules/
+
+# Секреты и локальная конфигурация
+.env
+.env.compose
+*.local
+backend/.env
+
+# Локальная база и рантайм Laravel
+backend/database/database.sqlite
+backend/database/*.sqlite-journal
+backend/bootstrap/cache/*.php
+backend/public/storage
+backend/storage/*.key
+backend/storage/logs/*
+backend/storage/framework/cache/data/*
+backend/storage/framework/sessions/*
+backend/storage/framework/views/*
+!backend/storage/logs/.gitignore
+!backend/storage/framework/cache/.gitignore
+!backend/storage/framework/sessions/.gitignore
+!backend/storage/framework/views/.gitignore
+
+# Временные файлы аудита и ОС
+.audit/
+.DS_Store
+Thumbs.db

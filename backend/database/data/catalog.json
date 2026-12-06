@@ -1,0 +1,4844 @@
+{
+  "generatedAt": "2026-12-06T11:23:41.904Z",
+  "territories": [
+    {
+      "id": "html",
+      "title": "HTML",
+      "order": 1
+    },
+    {
+      "id": "css",
+      "title": "CSS",
+      "order": 2
+    },
+    {
+      "id": "javascript",
+      "title": "JavaScript",
+      "order": 3
+    },
+    {
+      "id": "tailwind",
+      "title": "Tailwind CSS",
+      "order": 4
+    },
+    {
+      "id": "vue",
+      "title": "Vue 3",
+      "order": 5
+    },
+    {
+      "id": "vue-tailwind",
+      "title": "Vue + Tailwind",
+      "order": 6
+    }
+  ],
+  "lessons": [
+    {
+      "id": "html-document",
+      "territoryId": "html",
+      "moduleId": "html-structure",
+      "title": "Как устроен HTML-документ",
+      "xp": 40,
+      "skills": [
+        "html-structure-skill"
+      ],
+      "quiz": [
+        {
+          "id": "html-document-q1",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "html-document-q2",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "html-document-q3",
+          "correct": 1,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "html-semantics",
+      "territoryId": "html",
+      "moduleId": "html-semantics",
+      "title": "Семантическая разметка",
+      "xp": 40,
+      "skills": [
+        "html-semantics-skill"
+      ],
+      "quiz": [
+        {
+          "id": "html-semantics-q1",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "html-semantics-q2",
+          "correct": 1,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "html-text-media",
+      "territoryId": "html",
+      "moduleId": "html-semantics",
+      "title": "Текст, списки и медиа",
+      "xp": 40,
+      "skills": [
+        "html-content-skill"
+      ],
+      "quiz": [
+        {
+          "id": "html-text-media-q1",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "html-text-media-q2",
+          "correct": 1,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "html-links-images",
+      "territoryId": "html",
+      "moduleId": "html-semantics",
+      "title": "Ссылки, пути и изображения",
+      "xp": 50,
+      "skills": [
+        "html-links-skill"
+      ],
+      "quiz": [
+        {
+          "id": "html-links-images-q1",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "html-links-images-q2",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "html-links-images-q3",
+          "correct": 1,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "html-tables",
+      "territoryId": "html",
+      "moduleId": "html-semantics",
+      "title": "Таблицы данных",
+      "xp": 50,
+      "skills": [
+        "html-tables-skill"
+      ],
+      "quiz": [
+        {
+          "id": "html-tables-q1",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "html-tables-q2",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "html-tables-q3",
+          "correct": 0,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "html-media",
+      "territoryId": "html",
+      "moduleId": "html-semantics",
+      "title": "Медиа и встраивание",
+      "xp": 55,
+      "skills": [
+        "html-media-skill"
+      ],
+      "quiz": [
+        {
+          "id": "html-media-q1",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "html-media-q2",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "html-media-q3",
+          "correct": 0,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "html-forms",
+      "territoryId": "html",
+      "moduleId": "html-forms",
+      "title": "Формы и элементы ввода",
+      "xp": 50,
+      "skills": [
+        "html-forms-skill"
+      ],
+      "quiz": [
+        {
+          "id": "html-forms-q1",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "html-forms-q2",
+          "correct": 1,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "html-form-controls",
+      "territoryId": "html",
+      "moduleId": "html-forms",
+      "title": "Элементы управления форм",
+      "xp": 55,
+      "skills": [
+        "html-form-controls-skill"
+      ],
+      "quiz": [
+        {
+          "id": "html-form-controls-q1",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "html-form-controls-q2",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "html-form-controls-q3",
+          "correct": 0,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "html-a11y-seo",
+      "territoryId": "html",
+      "moduleId": "html-forms",
+      "title": "Доступность и SEO-основы",
+      "xp": 50,
+      "skills": [
+        "html-a11y-skill",
+        "html-seo-skill"
+      ],
+      "quiz": [
+        {
+          "id": "html-a11y-q1",
+          "correct": 2,
+          "total": 4
+        },
+        {
+          "id": "html-a11y-q2",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "html-a11y-q3",
+          "correct": 1,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "css-selectors-cascade",
+      "territoryId": "css",
+      "moduleId": "css-basics",
+      "title": "Селекторы, каскад и специфичность",
+      "xp": 45,
+      "skills": [
+        "css-selectors-skill",
+        "css-cascade-skill",
+        "css-inheritance-skill"
+      ],
+      "quiz": [
+        {
+          "id": "css-selectors-cascade-q1",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "css-selectors-cascade-q2",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "css-selectors-cascade-q3",
+          "correct": 1,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "css-box-model",
+      "territoryId": "css",
+      "moduleId": "css-basics",
+      "title": "Блочная модель и единицы измерения",
+      "xp": 50,
+      "skills": [
+        "css-box-model-skill",
+        "css-units-skill"
+      ],
+      "quiz": [
+        {
+          "id": "css-box-model-q1",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "css-box-model-q2",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "css-box-model-q3",
+          "correct": 1,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "css-display-flow",
+      "territoryId": "css",
+      "moduleId": "css-layout",
+      "title": "Поток документа и display",
+      "xp": 55,
+      "skills": [
+        "css-flow-skill",
+        "css-box-model-skill"
+      ],
+      "quiz": [
+        {
+          "id": "css-display-flow-q1",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "css-display-flow-q2",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "css-display-flow-q3",
+          "correct": 1,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "css-position",
+      "territoryId": "css",
+      "moduleId": "css-layout",
+      "title": "display и position",
+      "xp": 45,
+      "skills": [
+        "css-position-skill"
+      ],
+      "quiz": [
+        {
+          "id": "css-position-q1",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "css-position-q2",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "css-position-q3",
+          "correct": 1,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "css-flexbox",
+      "territoryId": "css",
+      "moduleId": "css-layout",
+      "title": "Flexbox",
+      "xp": 55,
+      "skills": [
+        "css-flexbox-skill"
+      ],
+      "quiz": [
+        {
+          "id": "css-flexbox-q1",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "css-flexbox-q2",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "css-flexbox-q3",
+          "correct": 0,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "css-flexbox-deep",
+      "territoryId": "css",
+      "moduleId": "css-layout",
+      "title": "Flexbox: глубоко",
+      "xp": 65,
+      "skills": [
+        "css-flexbox-deep-skill",
+        "css-flexbox-skill"
+      ],
+      "quiz": [
+        {
+          "id": "css-flexbox-deep-q1",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "css-flexbox-deep-q2",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "css-flexbox-deep-q3",
+          "correct": 2,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "css-grid-responsive",
+      "territoryId": "css",
+      "moduleId": "css-layout",
+      "title": "Grid и адаптивность",
+      "xp": 60,
+      "skills": [
+        "css-grid-skill",
+        "css-responsive-skill"
+      ],
+      "quiz": [
+        {
+          "id": "css-grid-q1",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "css-grid-q2",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "css-grid-q3",
+          "correct": 1,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "css-grid-deep",
+      "territoryId": "css",
+      "moduleId": "css-layout",
+      "title": "CSS Grid: глубоко",
+      "xp": 70,
+      "skills": [
+        "css-grid-deep-skill",
+        "css-grid-skill"
+      ],
+      "quiz": [
+        {
+          "id": "css-grid-deep-q1",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "css-grid-deep-q2",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "css-grid-deep-q3",
+          "correct": 1,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "css-responsive",
+      "territoryId": "css",
+      "moduleId": "css-layout",
+      "title": "Адаптивность и медиазапросы",
+      "xp": 65,
+      "skills": [
+        "css-responsive-skill",
+        "css-container-query-skill"
+      ],
+      "quiz": [
+        {
+          "id": "css-responsive-q1",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "css-responsive-q2",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "css-responsive-q3",
+          "correct": 1,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "css-pseudo-effects",
+      "territoryId": "css",
+      "moduleId": "css-visual",
+      "title": "Псевдоклассы, переходы и анимации",
+      "xp": 55,
+      "skills": [
+        "css-pseudo-skill",
+        "css-motion-skill"
+      ],
+      "quiz": [
+        {
+          "id": "css-pseudo-q1",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "css-pseudo-q2",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "css-pseudo-q3",
+          "correct": 2,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "css-animations",
+      "territoryId": "css",
+      "moduleId": "css-visual",
+      "title": "Переходы и анимации",
+      "xp": 65,
+      "skills": [
+        "css-animation-skill",
+        "css-motion-skill"
+      ],
+      "quiz": [
+        {
+          "id": "css-animations-q1",
+          "correct": 2,
+          "total": 4
+        },
+        {
+          "id": "css-animations-q2",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "css-animations-q3",
+          "correct": 1,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "css-variables-modern",
+      "territoryId": "css",
+      "moduleId": "css-visual",
+      "title": "Переменные и современный CSS",
+      "xp": 60,
+      "skills": [
+        "css-variables-skill",
+        "css-modern-skill"
+      ],
+      "quiz": [
+        {
+          "id": "css-variables-q1",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "css-variables-q2",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "css-variables-q3",
+          "correct": 1,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "js-variables-types",
+      "territoryId": "javascript",
+      "moduleId": "js-basics",
+      "title": "Переменные и типы данных",
+      "xp": 40,
+      "skills": [
+        "js-variables-skill"
+      ],
+      "quiz": [
+        {
+          "id": "js-variables-types-q1",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "js-variables-types-q2",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "js-variables-types-q3",
+          "correct": 1,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "js-control-flow",
+      "territoryId": "javascript",
+      "moduleId": "js-basics",
+      "title": "Условия и циклы",
+      "xp": 40,
+      "skills": [
+        "js-operators-skill",
+        "js-loops-skill"
+      ],
+      "quiz": [
+        {
+          "id": "js-control-flow-q1",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "js-control-flow-q2",
+          "correct": 2,
+          "total": 4
+        },
+        {
+          "id": "js-control-flow-q3",
+          "correct": 0,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "js-functions-scope",
+      "territoryId": "javascript",
+      "moduleId": "js-basics",
+      "title": "Функции, область видимости и hoisting",
+      "xp": 50,
+      "skills": [
+        "js-functions-skill",
+        "js-scope-skill"
+      ],
+      "quiz": [
+        {
+          "id": "js-functions-scope-q1",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "js-functions-scope-q2",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "js-functions-scope-q3",
+          "correct": 0,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "js-arrays",
+      "territoryId": "javascript",
+      "moduleId": "js-data",
+      "title": "Массивы и методы перебора",
+      "xp": 50,
+      "skills": [
+        "js-arrays-skill"
+      ],
+      "quiz": [
+        {
+          "id": "js-arrays-q1",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "js-arrays-q2",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "js-arrays-q3",
+          "correct": 1,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "js-objects",
+      "territoryId": "javascript",
+      "moduleId": "js-data",
+      "title": "Объекты, деструктуризация и замыкания",
+      "xp": 60,
+      "skills": [
+        "js-objects-skill",
+        "js-closures-skill"
+      ],
+      "quiz": [
+        {
+          "id": "js-objects-q1",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "js-objects-q2",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "js-objects-q3",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "js-objects-q4",
+          "correct": 1,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "js-dom-basics",
+      "territoryId": "javascript",
+      "moduleId": "js-dom",
+      "title": "DOM: поиск и создание элементов",
+      "xp": 50,
+      "skills": [
+        "js-dom-skill"
+      ],
+      "quiz": [
+        {
+          "id": "js-dom-q1",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "js-dom-q2",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "js-dom-q3",
+          "correct": 1,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "js-events-forms",
+      "territoryId": "javascript",
+      "moduleId": "js-dom",
+      "title": "События, формы и модули",
+      "xp": 60,
+      "skills": [
+        "js-events-skill",
+        "js-modules-skill"
+      ],
+      "quiz": [
+        {
+          "id": "js-events-forms-q1",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "js-events-forms-q2",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "js-events-forms-q3",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "js-events-forms-q4",
+          "correct": 0,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "js-async-basics",
+      "territoryId": "javascript",
+      "moduleId": "js-async",
+      "title": "Асинхронность: Promise, async/await и Fetch",
+      "xp": 70,
+      "skills": [
+        "js-promises-skill",
+        "js-async-skill",
+        "js-errors-skill",
+        "js-http-skill"
+      ],
+      "quiz": [
+        {
+          "id": "js-async-q1",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "js-async-q2",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "js-async-q3",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "js-async-q4",
+          "correct": 2,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "js-array-basics",
+      "territoryId": "javascript",
+      "moduleId": "js-data",
+      "title": "Массивы: основы",
+      "xp": 40,
+      "skills": [
+        "js-array-basics-skill"
+      ],
+      "quiz": [
+        {
+          "id": "js-array-basics-q1",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "js-array-basics-q2",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "js-array-basics-q3",
+          "correct": 1,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "js-array-iteration",
+      "territoryId": "javascript",
+      "moduleId": "js-data",
+      "title": "Перебор массивов",
+      "xp": 40,
+      "skills": [
+        "js-array-iteration-skill"
+      ],
+      "quiz": [
+        {
+          "id": "js-array-iteration-q1",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "js-array-iteration-q2",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "js-array-iteration-q3",
+          "correct": 2,
+          "total": 4
+        },
+        {
+          "id": "js-array-iteration-q4",
+          "correct": 1,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "js-array-methods",
+      "territoryId": "javascript",
+      "moduleId": "js-data",
+      "title": "Методы преобразования",
+      "xp": 50,
+      "skills": [
+        "js-array-methods-skill"
+      ],
+      "quiz": [
+        {
+          "id": "js-array-methods-q1",
+          "correct": 2,
+          "total": 4
+        },
+        {
+          "id": "js-array-methods-q2",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "js-array-methods-q3",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "js-array-methods-q4",
+          "correct": 1,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "js-array-sort",
+      "territoryId": "javascript",
+      "moduleId": "js-data",
+      "title": "Сортировка и поиск",
+      "xp": 50,
+      "skills": [
+        "js-array-sort-skill"
+      ],
+      "quiz": [
+        {
+          "id": "js-array-sort-q1",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "js-array-sort-q2",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "js-array-sort-q3",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "js-array-sort-q4",
+          "correct": 1,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "js-object-deep",
+      "territoryId": "javascript",
+      "moduleId": "js-data",
+      "title": "Объекты: глубоко",
+      "xp": 50,
+      "skills": [
+        "js-object-deep-skill"
+      ],
+      "quiz": [
+        {
+          "id": "js-object-deep-q1",
+          "correct": 2,
+          "total": 4
+        },
+        {
+          "id": "js-object-deep-q2",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "js-object-deep-q3",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "js-object-deep-q4",
+          "correct": 1,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "js-promises",
+      "territoryId": "javascript",
+      "moduleId": "js-async",
+      "title": "Промисы",
+      "xp": 50,
+      "skills": [
+        "js-promise-deep-skill"
+      ],
+      "quiz": [
+        {
+          "id": "js-promises-q1",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "js-promises-q2",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "js-promises-q3",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "js-promises-q4",
+          "correct": 1,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "js-fetch-api",
+      "territoryId": "javascript",
+      "moduleId": "js-async",
+      "title": "Fetch и работа с API",
+      "xp": 60,
+      "skills": [
+        "js-fetch-skill"
+      ],
+      "quiz": [
+        {
+          "id": "js-fetch-api-q1",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "js-fetch-api-q2",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "js-fetch-api-q3",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "js-fetch-api-q4",
+          "correct": 1,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "js-modules",
+      "territoryId": "javascript",
+      "moduleId": "js-basics",
+      "title": "Модули",
+      "xp": 50,
+      "skills": [
+        "js-module-system-skill"
+      ],
+      "quiz": [
+        {
+          "id": "js-modules-q1",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "js-modules-q2",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "js-modules-q3",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "js-modules-q4",
+          "correct": 0,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "tw-utility-first",
+      "territoryId": "tailwind",
+      "moduleId": "tw-mod-utility",
+      "title": "Utility-first: стили как словарь",
+      "xp": 50,
+      "skills": [
+        "tw-utility-skill",
+        "tw-spacing-skill"
+      ],
+      "quiz": [
+        {
+          "id": "tw-utility-first-q1",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "tw-utility-first-q2",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "tw-utility-first-q3",
+          "correct": 1,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "tw-color-type-borders",
+      "territoryId": "tailwind",
+      "moduleId": "tw-mod-utility",
+      "title": "Цвет, типографика и поверхность",
+      "xp": 50,
+      "skills": [
+        "tw-color-type-skill",
+        "tw-border-shadow-skill"
+      ],
+      "quiz": [
+        {
+          "id": "tw-color-type-borders-q1",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "tw-color-type-borders-q2",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "tw-color-type-borders-q3",
+          "correct": 1,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "tw-flex-grid",
+      "territoryId": "tailwind",
+      "moduleId": "tw-mod-layout",
+      "title": "Flex, Grid и позиционирование",
+      "xp": 60,
+      "skills": [
+        "tw-flex-grid-skill",
+        "tw-position-skill"
+      ],
+      "quiz": [
+        {
+          "id": "tw-flex-grid-q1",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "tw-flex-grid-q2",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "tw-flex-grid-q3",
+          "correct": 1,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "tw-layout-position",
+      "territoryId": "tailwind",
+      "moduleId": "tw-mod-layout",
+      "title": "Раскладка и позиционирование",
+      "xp": 70,
+      "skills": [
+        "tw-position-skill",
+        "tw-container-skill"
+      ],
+      "quiz": [
+        {
+          "id": "tw-layout-position-q1",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "tw-layout-position-q2",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "tw-layout-position-q3",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "tw-layout-position-q4",
+          "correct": 0,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "tw-responsive-states",
+      "territoryId": "tailwind",
+      "moduleId": "tw-mod-layout",
+      "title": "Адаптивность, состояния и движение",
+      "xp": 70,
+      "skills": [
+        "tw-responsive-skill",
+        "tw-state-skill",
+        "tw-dark-skill",
+        "tw-motion-skill"
+      ],
+      "quiz": [
+        {
+          "id": "tw-responsive-states-q1",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "tw-responsive-states-q2",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "tw-responsive-states-q3",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "tw-responsive-states-q4",
+          "correct": 0,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "tw-forms-states",
+      "territoryId": "tailwind",
+      "moduleId": "tw-mod-layout",
+      "title": "Формы и состояния",
+      "xp": 70,
+      "skills": [
+        "tw-state-skill",
+        "tw-form-skill"
+      ],
+      "quiz": [
+        {
+          "id": "tw-forms-states-q1",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "tw-forms-states-q2",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "tw-forms-states-q3",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "tw-forms-states-q4",
+          "correct": 1,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "tw-theme-tokens",
+      "territoryId": "tailwind",
+      "moduleId": "tw-mod-system",
+      "title": "Тема, токены и @theme",
+      "xp": 70,
+      "skills": [
+        "tw-theme-skill"
+      ],
+      "quiz": [
+        {
+          "id": "tw-theme-tokens-q1",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "tw-theme-tokens-q2",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "tw-theme-tokens-q3",
+          "correct": 0,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "tw-components",
+      "territoryId": "tailwind",
+      "moduleId": "tw-mod-system",
+      "title": "Компоненты и переиспользование",
+      "xp": 80,
+      "skills": [
+        "tw-components-skill",
+        "tw-reuse-skill"
+      ],
+      "quiz": [
+        {
+          "id": "tw-components-q1",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "tw-components-q2",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "tw-components-q3",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "tw-components-q4",
+          "correct": 1,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "tw-design-system",
+      "territoryId": "tailwind",
+      "moduleId": "tw-mod-system",
+      "title": "Компоненты, архитектура и дизайн-система",
+      "xp": 90,
+      "skills": [
+        "tw-components-skill",
+        "tw-architecture-skill",
+        "tw-design-system-skill"
+      ],
+      "quiz": [
+        {
+          "id": "tw-design-system-q1",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "tw-design-system-q2",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "tw-design-system-q3",
+          "correct": 1,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "vue-intro",
+      "territoryId": "vue",
+      "moduleId": "vue-mod-reactivity",
+      "title": "Vue 3 и script setup: первое приложение",
+      "xp": 50,
+      "skills": [
+        "vue-basics-skill",
+        "vue-lifecycle-skill"
+      ],
+      "quiz": [
+        {
+          "id": "vue-intro-q1",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "vue-intro-q2",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "vue-intro-q3",
+          "correct": 1,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "vue-ref-reactive",
+      "territoryId": "vue",
+      "moduleId": "vue-mod-reactivity",
+      "title": "ref и reactive: два способа хранить состояние",
+      "xp": 50,
+      "skills": [
+        "vue-ref-skill",
+        "vue-reactive-skill"
+      ],
+      "quiz": [
+        {
+          "id": "vue-ref-reactive-q1",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "vue-ref-reactive-q2",
+          "correct": 2,
+          "total": 4
+        },
+        {
+          "id": "vue-ref-reactive-q3",
+          "correct": 1,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "vue-computed-watch",
+      "territoryId": "vue",
+      "moduleId": "vue-mod-reactivity",
+      "title": "computed, watch и watchEffect",
+      "xp": 60,
+      "skills": [
+        "vue-computed-skill",
+        "vue-watch-skill"
+      ],
+      "quiz": [
+        {
+          "id": "vue-computed-watch-q1",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "vue-computed-watch-q2",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "vue-computed-watch-q3",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "vue-computed-watch-q4",
+          "correct": 1,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "vue-components-basics",
+      "territoryId": "vue",
+      "moduleId": "vue-mod-components",
+      "title": "Компоненты, props и emits",
+      "xp": 60,
+      "skills": [
+        "vue-components-skill",
+        "vue-props-emits-skill"
+      ],
+      "quiz": [
+        {
+          "id": "vue-components-basics-q1",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "vue-components-basics-q2",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "vue-components-basics-q3",
+          "correct": 0,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "vue-slots-provide",
+      "territoryId": "vue",
+      "moduleId": "vue-mod-components",
+      "title": "Слоты, динамические компоненты, provide/inject и composables",
+      "xp": 70,
+      "skills": [
+        "vue-slots-skill",
+        "vue-provide-inject-skill",
+        "vue-composables-skill"
+      ],
+      "quiz": [
+        {
+          "id": "vue-slots-provide-q1",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "vue-slots-provide-q2",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "vue-slots-provide-q3",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "vue-slots-provide-q4",
+          "correct": 0,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "vue-router-pinia",
+      "territoryId": "vue",
+      "moduleId": "vue-mod-app",
+      "title": "Vue Router, Pinia и архитектура приложения",
+      "xp": 70,
+      "skills": [
+        "vue-router-skill",
+        "vue-pinia-skill"
+      ],
+      "quiz": [
+        {
+          "id": "vue-router-pinia-q1",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "vue-router-pinia-q2",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "vue-router-pinia-q3",
+          "correct": 0,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "vue-app-quality",
+      "territoryId": "vue",
+      "moduleId": "vue-mod-app",
+      "title": "Формы, REST API, авторизация и качество приложения",
+      "xp": 80,
+      "skills": [
+        "vue-api-skill",
+        "vue-pinia-skill",
+        "vue-composables-skill"
+      ],
+      "quiz": [
+        {
+          "id": "vue-app-quality-q1",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "vue-app-quality-q2",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "vue-app-quality-q3",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "vue-app-quality-q4",
+          "correct": 1,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "vue-router-basics",
+      "territoryId": "vue",
+      "moduleId": "vue-router-module",
+      "title": "Основы маршрутизации",
+      "xp": 70,
+      "skills": [
+        "vue-router-skill"
+      ],
+      "quiz": [
+        {
+          "id": "vue-router-basics-q1",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "vue-router-basics-q2",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "vue-router-basics-q3",
+          "correct": 0,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "vue-router-nested",
+      "territoryId": "vue",
+      "moduleId": "vue-router-module",
+      "title": "Вложенные маршруты и layouts",
+      "xp": 70,
+      "skills": [
+        "vue-router-skill"
+      ],
+      "quiz": [
+        {
+          "id": "vue-router-nested-q1",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "vue-router-nested-q2",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "vue-router-nested-q3",
+          "correct": 0,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "vue-router-guards",
+      "territoryId": "vue",
+      "moduleId": "vue-router-module",
+      "title": "Guards, доступ и архитектура",
+      "xp": 80,
+      "skills": [
+        "vue-router-skill",
+        "vue-router-guards-skill",
+        "vue-router-arch-skill"
+      ],
+      "quiz": [
+        {
+          "id": "vue-router-guards-q1",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "vue-router-guards-q2",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "vue-router-guards-q3",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "vue-router-guards-q4",
+          "correct": 0,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "vue-router-params-query",
+      "territoryId": "vue",
+      "moduleId": "vue-router-module",
+      "title": "Параметры, query и программная навигация",
+      "xp": 70,
+      "skills": [
+        "vue-router-params-skill"
+      ],
+      "quiz": [
+        {
+          "id": "vue-router-params-query-q1",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "vue-router-params-query-q2",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "vue-router-params-query-q3",
+          "correct": 0,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "vue-router-meta-lazy",
+      "territoryId": "vue",
+      "moduleId": "vue-router-module",
+      "title": "Meta, lazy loading и архитектура маршрутов",
+      "xp": 80,
+      "skills": [
+        "vue-router-meta-skill",
+        "vue-router-arch-skill"
+      ],
+      "quiz": [
+        {
+          "id": "vue-router-meta-lazy-q1",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "vue-router-meta-lazy-q2",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "vue-router-meta-lazy-q3",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "vue-router-meta-lazy-q4",
+          "correct": 0,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "vue-pinia-basics",
+      "territoryId": "vue",
+      "moduleId": "vue-mod-state",
+      "title": "Pinia: основы",
+      "xp": 70,
+      "skills": [
+        "vue-pinia-basics-skill"
+      ],
+      "quiz": [
+        {
+          "id": "vue-pinia-basics-q1",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "vue-pinia-basics-q2",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "vue-pinia-basics-q3",
+          "correct": 0,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "vue-pinia-architecture",
+      "territoryId": "vue",
+      "moduleId": "vue-mod-state",
+      "title": "Pinia: архитектура",
+      "xp": 80,
+      "skills": [
+        "vue-pinia-architecture-skill"
+      ],
+      "quiz": [
+        {
+          "id": "vue-pinia-architecture-q1",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "vue-pinia-architecture-q2",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "vue-pinia-architecture-q3",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "vue-pinia-architecture-q4",
+          "correct": 0,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "vue-typescript-basics",
+      "territoryId": "vue",
+      "moduleId": "vue-mod-app",
+      "title": "TypeScript в Vue: основы",
+      "xp": 70,
+      "skills": [
+        "vue-typescript-basics-skill"
+      ],
+      "quiz": [
+        {
+          "id": "vue-typescript-basics-q1",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "vue-typescript-basics-q2",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "vue-typescript-basics-q3",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "vue-typescript-basics-q4",
+          "correct": 0,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "vue-typescript-composables",
+      "territoryId": "vue",
+      "moduleId": "vue-mod-app",
+      "title": "TypeScript: composables и API",
+      "xp": 80,
+      "skills": [
+        "vue-typescript-composables-skill"
+      ],
+      "quiz": [
+        {
+          "id": "vue-typescript-composables-q1",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "vue-typescript-composables-q2",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "vue-typescript-composables-q3",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "vue-typescript-composables-q4",
+          "correct": 0,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "vue-api-fetching",
+      "territoryId": "vue",
+      "moduleId": "vue-mod-app",
+      "title": "Данные с сервера",
+      "xp": 80,
+      "skills": [
+        "vue-api-fetching-skill"
+      ],
+      "quiz": [
+        {
+          "id": "vue-api-fetching-q1",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "vue-api-fetching-q2",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "vue-api-fetching-q3",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "vue-api-fetching-q4",
+          "correct": 0,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "vue-api-auth",
+      "territoryId": "vue",
+      "moduleId": "vue-mod-app",
+      "title": "Авторизация и API",
+      "xp": 90,
+      "skills": [
+        "vue-api-auth-skill"
+      ],
+      "quiz": [
+        {
+          "id": "vue-api-auth-q1",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "vue-api-auth-q2",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "vue-api-auth-q3",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "vue-api-auth-q4",
+          "correct": 0,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "vtw-lesson-architecture-layers",
+      "territoryId": "vue-tailwind",
+      "moduleId": "vtw-mod-architecture",
+      "title": "Архитектура и слои приложения",
+      "xp": 70,
+      "skills": [
+        "vtw-skill-project-design",
+        "vtw-skill-layers",
+        "vtw-skill-api-client"
+      ],
+      "quiz": [
+        {
+          "id": "vtw-quiz-architecture-1",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "vtw-quiz-architecture-2",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "vtw-quiz-architecture-3",
+          "correct": 1,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "vtw-lesson-design-system",
+      "territoryId": "vue-tailwind",
+      "moduleId": "vtw-mod-architecture",
+      "title": "Дизайн-система на Vue + Tailwind",
+      "xp": 80,
+      "skills": [
+        "vtw-skill-design-system",
+        "vtw-skill-component-api"
+      ],
+      "quiz": [
+        {
+          "id": "vtw-quiz-design-1",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "vtw-quiz-design-2",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "vtw-quiz-design-3",
+          "correct": 0,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "vtw-lesson-state-auth-errors",
+      "territoryId": "vue-tailwind",
+      "moduleId": "vtw-mod-architecture",
+      "title": "Состояние, авторизация и ошибки",
+      "xp": 70,
+      "skills": [
+        "vtw-skill-state",
+        "vtw-skill-auth",
+        "vtw-skill-errors"
+      ],
+      "quiz": [
+        {
+          "id": "vtw-quiz-state-1",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "vtw-quiz-state-2",
+          "correct": 2,
+          "total": 4
+        },
+        {
+          "id": "vtw-quiz-state-3",
+          "correct": 1,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "vtw-lesson-forms-validation",
+      "territoryId": "vue-tailwind",
+      "moduleId": "vtw-mod-data-interfaces",
+      "title": "Сложные формы и валидация",
+      "xp": 80,
+      "skills": [
+        "vtw-skill-forms",
+        "vtw-skill-validation"
+      ],
+      "quiz": [
+        {
+          "id": "vtw-quiz-forms-1",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "vtw-quiz-forms-2",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "vtw-quiz-forms-3",
+          "correct": 1,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "vtw-lesson-tables-filters",
+      "territoryId": "vue-tailwind",
+      "moduleId": "vtw-mod-data-interfaces",
+      "title": "Таблицы, фильтры и пагинация",
+      "xp": 80,
+      "skills": [
+        "vtw-skill-tables",
+        "vtw-skill-ux-states"
+      ],
+      "quiz": [
+        {
+          "id": "vtw-quiz-tables-1",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "vtw-quiz-tables-2",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "vtw-quiz-tables-3",
+          "correct": 1,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "vtw-lesson-accessibility",
+      "territoryId": "vue-tailwind",
+      "moduleId": "vtw-mod-data-interfaces",
+      "title": "Доступность интерфейсов",
+      "xp": 80,
+      "skills": [
+        "vtw-skill-a11y"
+      ],
+      "quiz": [
+        {
+          "id": "vtw-quiz-a11y-1",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "vtw-quiz-a11y-2",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "vtw-quiz-a11y-3",
+          "correct": 1,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "vtw-lesson-testing-refactoring",
+      "territoryId": "vue-tailwind",
+      "moduleId": "vtw-mod-engineering",
+      "title": "Тестирование и рефакторинг",
+      "xp": 70,
+      "skills": [
+        "vtw-skill-testing",
+        "vtw-skill-refactoring"
+      ],
+      "quiz": [
+        {
+          "id": "vtw-quiz-testing-1",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "vtw-quiz-testing-2",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "vtw-quiz-testing-3",
+          "correct": 1,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "vtw-lesson-performance",
+      "territoryId": "vue-tailwind",
+      "moduleId": "vtw-mod-engineering",
+      "title": "Производительность Vue-приложений",
+      "xp": 80,
+      "skills": [
+        "vtw-skill-performance"
+      ],
+      "quiz": [
+        {
+          "id": "vtw-quiz-performance-1",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "vtw-quiz-performance-2",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "vtw-quiz-performance-3",
+          "correct": 1,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "vtw-lesson-git-build-deploy",
+      "territoryId": "vue-tailwind",
+      "moduleId": "vtw-mod-engineering",
+      "title": "Git, сборка и деплой",
+      "xp": 60,
+      "skills": [
+        "vtw-skill-git",
+        "vtw-skill-build-deploy"
+      ],
+      "quiz": [
+        {
+          "id": "vtw-quiz-git-1",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "vtw-quiz-git-2",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "vtw-quiz-git-3",
+          "correct": 1,
+          "total": 4
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "html-ex-card",
+      "tech": "html",
+      "title": "Карточка разработчика",
+      "xp": 60,
+      "skills": [
+        "html-semantics-skill",
+        "html-content-skill"
+      ],
+      "hints": 4,
+      "tests": [
+        {
+          "id": "t1",
+          "description": "Есть семантический header"
+        },
+        {
+          "id": "t2",
+          "description": "Имя оформлено заголовком h1"
+        },
+        {
+          "id": "t3",
+          "description": "Список навыков содержит минимум 3 пункта"
+        },
+        {
+          "id": "t4",
+          "description": "Есть ссылка mailto в footer"
+        }
+      ]
+    },
+    {
+      "id": "html-ex-form",
+      "tech": "html",
+      "title": "Доступная форма подписки",
+      "xp": 80,
+      "skills": [
+        "html-forms-skill",
+        "html-a11y-skill"
+      ],
+      "hints": 4,
+      "tests": [
+        {
+          "id": "t1",
+          "description": "Email связан с label"
+        },
+        {
+          "id": "t2",
+          "description": "Email имеет правильный тип"
+        },
+        {
+          "id": "t3",
+          "description": "Email обязателен"
+        },
+        {
+          "id": "t4",
+          "description": "В select минимум две опции"
+        },
+        {
+          "id": "t5",
+          "description": "Кнопка отправляет форму"
+        }
+      ]
+    },
+    {
+      "id": "html-ex-table",
+      "tech": "html",
+      "title": "Таблица тарифов",
+      "xp": 80,
+      "skills": [
+        "html-tables-skill"
+      ],
+      "hints": 4,
+      "tests": [
+        {
+          "id": "t1",
+          "description": "Есть таблица"
+        },
+        {
+          "id": "t2",
+          "description": "Есть подпись таблицы"
+        },
+        {
+          "id": "t3",
+          "description": "Подпись содержит слово «Тарифы»"
+        },
+        {
+          "id": "t4",
+          "description": "В шапке минимум три заголовка"
+        },
+        {
+          "id": "t5",
+          "description": "Заголовки столбцов связаны со столбцами"
+        },
+        {
+          "id": "t6",
+          "description": "В теле минимум три строки"
+        },
+        {
+          "id": "t7",
+          "description": "Строки подписаны заголовками"
+        }
+      ]
+    },
+    {
+      "id": "html-ex-media-card",
+      "tech": "html",
+      "title": "Карточка статьи с обложкой",
+      "xp": 80,
+      "skills": [
+        "html-links-skill",
+        "html-media-skill"
+      ],
+      "hints": 4,
+      "tests": [
+        {
+          "id": "t1",
+          "description": "Есть навигация"
+        },
+        {
+          "id": "t2",
+          "description": "В навигации минимум две ссылки"
+        },
+        {
+          "id": "t3",
+          "description": "У изображения есть alt"
+        },
+        {
+          "id": "t4",
+          "description": "У изображения задана ширина"
+        },
+        {
+          "id": "t5",
+          "description": "У изображения задана высота"
+        },
+        {
+          "id": "t6",
+          "description": "Заголовок содержит слово «Медиа»"
+        },
+        {
+          "id": "t7",
+          "description": "У изображения есть подпись"
+        }
+      ]
+    },
+    {
+      "id": "css-ex-card",
+      "tech": "css",
+      "title": "Карточка героя",
+      "xp": 60,
+      "skills": [
+        "css-box-model-skill",
+        "css-units-skill"
+      ],
+      "hints": 4,
+      "tests": [
+        {
+          "id": "t1",
+          "description": "Карточка существует"
+        },
+        {
+          "id": "t2",
+          "description": "Размеры предсказуемы"
+        },
+        {
+          "id": "t3",
+          "description": "Ширина ограничена"
+        },
+        {
+          "id": "t4",
+          "description": "Внутренние отступы"
+        },
+        {
+          "id": "t5",
+          "description": "Скруглённые углы"
+        },
+        {
+          "id": "t6",
+          "description": "Граница нужной толщины"
+        }
+      ]
+    },
+    {
+      "id": "css-ex-navbar",
+      "tech": "css",
+      "title": "Липкая навигация",
+      "xp": 80,
+      "skills": [
+        "css-flexbox-skill",
+        "css-position-skill"
+      ],
+      "hints": 4,
+      "tests": [
+        {
+          "id": "t1",
+          "description": "Панель существует"
+        },
+        {
+          "id": "t2",
+          "description": "Достаточно ссылок"
+        },
+        {
+          "id": "t3",
+          "description": "Включён Flexbox"
+        },
+        {
+          "id": "t4",
+          "description": "Элементы распределены"
+        },
+        {
+          "id": "t5",
+          "description": "Вертикальное выравнивание"
+        },
+        {
+          "id": "t6",
+          "description": "Расстояние между элементами"
+        },
+        {
+          "id": "t7",
+          "description": "Панель липнет при прокрутке"
+        },
+        {
+          "id": "t8",
+          "description": "Панель прилипает к верхнему краю"
+        },
+        {
+          "id": "t9",
+          "description": "Внутренние отступы панели"
+        }
+      ]
+    },
+    {
+      "id": "css-ex-gallery",
+      "tech": "css",
+      "title": "Адаптивная галерея",
+      "xp": 80,
+      "skills": [
+        "css-grid-skill",
+        "css-responsive-skill"
+      ],
+      "hints": 4,
+      "tests": [
+        {
+          "id": "t1",
+          "description": "Галерея существует"
+        },
+        {
+          "id": "t2",
+          "description": "Достаточно плиток"
+        },
+        {
+          "id": "t3",
+          "description": "Включён Grid"
+        },
+        {
+          "id": "t4",
+          "description": "Расстояние между плитками"
+        },
+        {
+          "id": "t5",
+          "description": "Плитки скруглены"
+        },
+        {
+          "id": "t6",
+          "description": "Плитка достаточно высокая"
+        },
+        {
+          "id": "t7",
+          "description": "Плитка использует grid"
+        },
+        {
+          "id": "t8",
+          "description": "Содержимое выровнено по центру"
+        },
+        {
+          "id": "t9",
+          "description": "Горизонтальное центрирование"
+        }
+      ]
+    },
+    {
+      "id": "css-ex-flex-header",
+      "tech": "css",
+      "title": "Адаптивная шапка на Flexbox",
+      "xp": 85,
+      "skills": [
+        "css-flexbox-deep-skill",
+        "css-flexbox-skill"
+      ],
+      "hints": 4,
+      "tests": [
+        {
+          "id": "t1",
+          "description": "Шапка существует"
+        },
+        {
+          "id": "t2",
+          "description": "Достаточно ссылок"
+        },
+        {
+          "id": "t3",
+          "description": "Включён Flexbox"
+        },
+        {
+          "id": "t4",
+          "description": "Элементы распределены"
+        },
+        {
+          "id": "t5",
+          "description": "Вертикальное выравнивание"
+        },
+        {
+          "id": "t6",
+          "description": "Расстояние между элементами"
+        },
+        {
+          "id": "t7",
+          "description": "Шапка переносится"
+        },
+        {
+          "id": "t8",
+          "description": "Внутренние отступы шапки"
+        },
+        {
+          "id": "t9",
+          "description": "Шапка скруглена"
+        },
+        {
+          "id": "t10",
+          "description": "Меню тоже флекс-контейнер"
+        },
+        {
+          "id": "t11",
+          "description": "Расстояние между ссылками меню"
+        }
+      ]
+    },
+    {
+      "id": "css-ex-grid-gallery",
+      "tech": "css",
+      "title": "Grid-галерея с minmax",
+      "xp": 90,
+      "skills": [
+        "css-grid-deep-skill",
+        "css-grid-skill",
+        "css-responsive-skill"
+      ],
+      "hints": 4,
+      "tests": [
+        {
+          "id": "t1",
+          "description": "Галерея существует"
+        },
+        {
+          "id": "t2",
+          "description": "Достаточно плиток"
+        },
+        {
+          "id": "t3",
+          "description": "Включён Grid"
+        },
+        {
+          "id": "t4",
+          "description": "Расстояние между плитками"
+        },
+        {
+          "id": "t5",
+          "description": "В широкой галерее две колонки"
+        },
+        {
+          "id": "t6",
+          "description": "В узкой галерее одна колонка"
+        },
+        {
+          "id": "t7",
+          "description": "Плитки скруглены"
+        },
+        {
+          "id": "t8",
+          "description": "Плитка достаточно высокая"
+        },
+        {
+          "id": "t9",
+          "description": "Плитка использует grid"
+        },
+        {
+          "id": "t10",
+          "description": "Содержимое выровнено по центру"
+        },
+        {
+          "id": "t11",
+          "description": "Горизонтальное центрирование"
+        }
+      ]
+    },
+    {
+      "id": "js-ex-array-sum",
+      "tech": "javascript",
+      "title": "Сумма чисел массива",
+      "xp": 60,
+      "skills": [
+        "js-arrays-skill"
+      ],
+      "hints": 4,
+      "tests": [
+        {
+          "id": "t1",
+          "description": "Сумма [1, 2, 3, 4] равна 10"
+        },
+        {
+          "id": "t2",
+          "description": "Сумма [-2, 5, 0] равна 3"
+        },
+        {
+          "id": "t3",
+          "description": "Пустой массив даёт 0"
+        },
+        {
+          "id": "t4",
+          "description": "Один элемент возвращается как есть"
+        },
+        {
+          "id": "t5",
+          "description": "Дробные числа складываются без потери точности"
+        }
+      ]
+    },
+    {
+      "id": "js-ex-adult-names",
+      "tech": "javascript",
+      "title": "Имена совершеннолетних",
+      "xp": 80,
+      "skills": [
+        "js-objects-skill",
+        "js-arrays-skill"
+      ],
+      "hints": 4,
+      "tests": [
+        {
+          "id": "t1",
+          "description": "Из смешанного списка остаются только совершеннолетние"
+        },
+        {
+          "id": "t2",
+          "description": "Все пользователи совершеннолетние"
+        },
+        {
+          "id": "t3",
+          "description": "Нет совершеннолетних — пустой массив"
+        },
+        {
+          "id": "t4",
+          "description": "Пустой входной массив"
+        },
+        {
+          "id": "t5",
+          "description": "Дополнительные поля не мешают"
+        }
+      ]
+    },
+    {
+      "id": "js-ex-chunk",
+      "tech": "javascript",
+      "title": "Разбить массив на части",
+      "xp": 80,
+      "skills": [
+        "js-arrays-skill",
+        "js-functions-skill"
+      ],
+      "hints": 4,
+      "tests": [
+        {
+          "id": "t1",
+          "description": "Пятёрка чисел делится по два"
+        },
+        {
+          "id": "t2",
+          "description": "Размер больше длины массива"
+        },
+        {
+          "id": "t3",
+          "description": "Пустой массив остаётся пустым"
+        },
+        {
+          "id": "t4",
+          "description": "Последний блок может быть короче"
+        },
+        {
+          "id": "t5",
+          "description": "Размер 1 даёт отдельные элементы"
+        },
+        {
+          "id": "t6",
+          "description": "Деление без остатка"
+        }
+      ]
+    },
+    {
+      "id": "js-ex-catalog-report",
+      "tech": "javascript",
+      "title": "Отчёт по каталогу",
+      "xp": 70,
+      "skills": [
+        "js-array-basics-skill",
+        "js-array-methods-skill"
+      ],
+      "hints": 4,
+      "tests": [
+        {
+          "id": "t1",
+          "description": "Смешанный каталог: в наличии два товара"
+        },
+        {
+          "id": "t2",
+          "description": "Ничего нет в наличии"
+        },
+        {
+          "id": "t3",
+          "description": "Пустой каталог"
+        },
+        {
+          "id": "t4",
+          "description": "Порядок названий сохраняется"
+        },
+        {
+          "id": "t5",
+          "description": "Товар с ценой 0 всё равно считается"
+        }
+      ]
+    },
+    {
+      "id": "js-ex-cart-summary",
+      "tech": "javascript",
+      "title": "Сводка корзины",
+      "xp": 90,
+      "skills": [
+        "js-object-deep-skill",
+        "js-array-methods-skill"
+      ],
+      "hints": 4,
+      "tests": [
+        {
+          "id": "t1",
+          "description": "Две разные позиции"
+        },
+        {
+          "id": "t2",
+          "description": "Пустая корзина"
+        },
+        {
+          "id": "t3",
+          "description": "Равная стоимость: побеждает первая позиция"
+        },
+        {
+          "id": "t4",
+          "description": "Одна позиция"
+        },
+        {
+          "id": "t5",
+          "description": "Максимум считается по стоимости позиции, а не по цене единицы"
+        }
+      ]
+    },
+    {
+      "id": "js-ex-api-users",
+      "tech": "javascript",
+      "title": "Пользователи из ответов API",
+      "xp": 90,
+      "skills": [
+        "js-fetch-skill",
+        "js-object-deep-skill"
+      ],
+      "hints": 4,
+      "tests": [
+        {
+          "id": "t1",
+          "description": "Успешные ответы дают имена, неуспешный пропускается"
+        },
+        {
+          "id": "t2",
+          "description": "Все ответы неуспешные"
+        },
+        {
+          "id": "t3",
+          "description": "Пустой массив ответов"
+        },
+        {
+          "id": "t4",
+          "description": "Успешный ответ без data не ломает функцию"
+        },
+        {
+          "id": "t5",
+          "description": "Порядок ответов и пользователей сохраняется"
+        }
+      ]
+    },
+    {
+      "id": "tw-ex-card",
+      "tech": "tailwind",
+      "title": "Карточка участника",
+      "xp": 60,
+      "skills": [
+        "tw-utility-skill",
+        "tw-spacing-skill"
+      ],
+      "hints": 4,
+      "tests": [
+        {
+          "id": "t1",
+          "description": "Шапка карточки выстроена в ряд по центру с gap-4"
+        },
+        {
+          "id": "t2",
+          "description": "Карточка ограничена по ширине и имеет внутренний отступ"
+        },
+        {
+          "id": "t3",
+          "description": "Аватар квадратный и круглый"
+        },
+        {
+          "id": "t4",
+          "description": "У карточки есть тень и скругление"
+        },
+        {
+          "id": "t5",
+          "description": "Минимум три навыка оформлены бейджами"
+        },
+        {
+          "id": "t6",
+          "description": "У каждого бейджа есть горизонтальный отступ"
+        },
+        {
+          "id": "t7",
+          "description": "У кнопки есть hover-состояние фона"
+        },
+        {
+          "id": "t8",
+          "description": "Имя оформлено крупным полужирным заголовком"
+        }
+      ]
+    },
+    {
+      "id": "tw-ex-responsive",
+      "tech": "tailwind",
+      "title": "Адаптивная сетка дашборда",
+      "xp": 90,
+      "skills": [
+        "tw-responsive-skill",
+        "tw-state-skill",
+        "tw-dark-skill"
+      ],
+      "hints": 4,
+      "tests": [
+        {
+          "id": "t1",
+          "description": "Контейнер использует grid с отступом gap-6"
+        },
+        {
+          "id": "t2",
+          "description": "С md сетка становится двухколоночной"
+        },
+        {
+          "id": "t3",
+          "description": "С xl сетка становится трёхколоночной"
+        },
+        {
+          "id": "t4",
+          "description": "Все три карточки имеют hover-тень"
+        },
+        {
+          "id": "t5",
+          "description": "У каждой кнопки есть видимое кольцо фокуса"
+        },
+        {
+          "id": "t6",
+          "description": "Страница поддерживает тёмную тему"
+        },
+        {
+          "id": "t7",
+          "description": "У карточек плавная смена тени"
+        },
+        {
+          "id": "t8",
+          "description": "В сетке ровно три карточки"
+        },
+        {
+          "id": "t9",
+          "description": "У каждой карточки есть заголовок h3"
+        },
+        {
+          "id": "t10",
+          "description": "Кнопки дают отклик на нажатие"
+        },
+        {
+          "id": "t11",
+          "description": "Карточки имеют тёмный вариант фона"
+        }
+      ]
+    },
+    {
+      "id": "tw-ex-design-system",
+      "tech": "tailwind",
+      "title": "Мини-дизайн-система «Поток»",
+      "xp": 120,
+      "skills": [
+        "tw-components-skill",
+        "tw-design-system-skill"
+      ],
+      "hints": 4,
+      "tests": [
+        {
+          "id": "t1",
+          "description": "Есть минимум две кнопки с базовым классом btn"
+        },
+        {
+          "id": "t2",
+          "description": "Есть кнопка-вариант btn-primary"
+        },
+        {
+          "id": "t3",
+          "description": "Кнопка-вариант не отправляет форму случайно"
+        },
+        {
+          "id": "t4",
+          "description": "Есть минимум две карточки"
+        },
+        {
+          "id": "t5",
+          "description": "Использован токен цвета bg-brand-500"
+        },
+        {
+          "id": "t6",
+          "description": "Использован токен радиуса rounded-card"
+        },
+        {
+          "id": "t7",
+          "description": "Есть бейдж"
+        },
+        {
+          "id": "t8",
+          "description": "У страницы есть заголовок h1"
+        },
+        {
+          "id": "t9",
+          "description": "Использован токен текста text-brand-700"
+        },
+        {
+          "id": "t10",
+          "description": "У каждой карточки есть заголовок h2"
+        },
+        {
+          "id": "t11",
+          "description": "Все кнопки btn безопасны по умолчанию"
+        }
+      ]
+    },
+    {
+      "id": "tw-ex-media-card",
+      "tech": "tailwind",
+      "title": "Карточка с обложкой и двумя метками",
+      "xp": 80,
+      "skills": [
+        "tw-position-skill",
+        "tw-container-skill"
+      ],
+      "hints": 4,
+      "tests": [
+        {
+          "id": "t1",
+          "description": "Карточка служит точкой отсчёта и обрезает лишнее"
+        },
+        {
+          "id": "t2",
+          "description": "У карточки есть скругление и предел ширины"
+        },
+        {
+          "id": "t3",
+          "description": "Обложка держит пропорцию и не искажается"
+        },
+        {
+          "id": "t4",
+          "description": "Две метки вынуты из потока"
+        },
+        {
+          "id": "t5",
+          "description": "Бейдж прижат к правому верхнему углу"
+        },
+        {
+          "id": "t6",
+          "description": "Метка длительности прижата к низу"
+        },
+        {
+          "id": "t7",
+          "description": "Обе метки лежат выше изображения"
+        },
+        {
+          "id": "t8",
+          "description": "У меток полупрозрачная подложка"
+        },
+        {
+          "id": "t9",
+          "description": "Под обложкой есть заголовок карточки"
+        }
+      ]
+    },
+    {
+      "id": "tw-ex-form-states",
+      "tech": "tailwind",
+      "title": "Форма подписки с состояниями",
+      "xp": 100,
+      "skills": [
+        "tw-state-skill",
+        "tw-form-skill"
+      ],
+      "hints": 4,
+      "tests": [
+        {
+          "id": "t1",
+          "description": "Email обязателен"
+        },
+        {
+          "id": "t2",
+          "description": "Email связан с подсказкой"
+        },
+        {
+          "id": "t3",
+          "description": "Подсказка существует"
+        },
+        {
+          "id": "t4",
+          "description": "У email есть кольцо фокуса"
+        },
+        {
+          "id": "t5",
+          "description": "У email есть стиль ошибки"
+        },
+        {
+          "id": "t6",
+          "description": "У email есть стиль отключённого поля"
+        },
+        {
+          "id": "t7",
+          "description": "Textarea можно растягивать по вертикали"
+        },
+        {
+          "id": "t13",
+          "description": "У textarea есть кольцо фокуса"
+        },
+        {
+          "id": "t8",
+          "description": "Кнопка показывает отключение и фокус"
+        },
+        {
+          "id": "t9",
+          "description": "Чекбокс помечен как peer"
+        },
+        {
+          "id": "t10",
+          "description": "Подпись реагирует на отмеченный чекбокс"
+        },
+        {
+          "id": "t11",
+          "description": "Контейнер ошибки объявлен как alert"
+        },
+        {
+          "id": "t12",
+          "description": "Кнопка отправляет форму"
+        }
+      ]
+    },
+    {
+      "id": "vue-ex-counter",
+      "tech": "vue",
+      "title": "Счётчик очков",
+      "xp": 80,
+      "skills": [
+        "vue-ref-skill",
+        "vue-computed-skill"
+      ],
+      "hints": 4,
+      "tests": [
+        {
+          "id": "t1",
+          "description": "В #app отрендерен заголовок"
+        },
+        {
+          "id": "t2",
+          "description": "Заголовок подписан как счётчик"
+        },
+        {
+          "id": "t3",
+          "description": "Начальное значение счёта равно нулю"
+        },
+        {
+          "id": "t4",
+          "description": "Есть кнопка увеличения"
+        },
+        {
+          "id": "t5",
+          "description": "Разметка обёрнута в контейнер счётчика"
+        },
+        {
+          "id": "t6",
+          "description": "Кнопка подписана +1"
+        },
+        {
+          "id": "t7",
+          "description": "Нет ошибок в консоли"
+        }
+      ]
+    },
+    {
+      "id": "vue-ex-todo",
+      "tech": "vue",
+      "title": "Список задач",
+      "xp": 100,
+      "skills": [
+        "vue-reactive-skill",
+        "vue-computed-skill"
+      ],
+      "hints": 4,
+      "tests": [
+        {
+          "id": "t1",
+          "description": "Есть список задач"
+        },
+        {
+          "id": "t2",
+          "description": "Отрендерены все три задачи"
+        },
+        {
+          "id": "t3",
+          "description": "Выполненная задача помечена"
+        },
+        {
+          "id": "t4",
+          "description": "Счётчик показывает две оставшиеся задачи"
+        },
+        {
+          "id": "t5",
+          "description": "Есть заголовок списка"
+        },
+        {
+          "id": "t6",
+          "description": "Заголовок соответствует заданию"
+        },
+        {
+          "id": "t7",
+          "description": "Первая задача отмечена выполненной"
+        },
+        {
+          "id": "t8",
+          "description": "Счётчик подписан"
+        },
+        {
+          "id": "t9",
+          "description": "Нет ошибок в консоли"
+        }
+      ]
+    },
+    {
+      "id": "vue-ex-router-nav",
+      "tech": "vue",
+      "title": "Навигация и динамический маршрут",
+      "xp": 90,
+      "skills": [
+        "vue-router-skill",
+        "vue-basics-skill"
+      ],
+      "hints": 4,
+      "tests": [
+        {
+          "id": "t1",
+          "description": "Есть ссылка на главную"
+        },
+        {
+          "id": "t2",
+          "description": "Есть ссылка на страницу «О проекте»"
+        },
+        {
+          "id": "t3",
+          "description": "Есть ссылка на товар 7"
+        },
+        {
+          "id": "t4",
+          "description": "Клик по ссылке выполняет переход"
+        },
+        {
+          "id": "t5",
+          "description": "Адрес страницы обновился"
+        },
+        {
+          "id": "t6",
+          "description": "Отрендерен заголовок товара"
+        },
+        {
+          "id": "t7",
+          "description": "Показан id из параметра"
+        },
+        {
+          "id": "t8",
+          "description": "Нет ошибок выполнения"
+        }
+      ]
+    },
+    {
+      "id": "vue-ex-router-query",
+      "tech": "vue",
+      "title": "Поиск через query-параметры",
+      "xp": 100,
+      "skills": [
+        "vue-router-skill",
+        "vue-computed-skill"
+      ],
+      "hints": 4,
+      "tests": [
+        {
+          "id": "t1",
+          "description": "Есть поле поиска"
+        },
+        {
+          "id": "t2",
+          "description": "Каталог отрендерил карточки"
+        },
+        {
+          "id": "t3",
+          "description": "Есть чип-ссылка фильтра"
+        },
+        {
+          "id": "t4",
+          "description": "Клик по чипу выполняет переход"
+        },
+        {
+          "id": "t5",
+          "description": "Фильтр попал в адрес"
+        },
+        {
+          "id": "t6",
+          "description": "Счётчик показывает одну найденную карточку"
+        },
+        {
+          "id": "t7",
+          "description": "В каталоге осталась хотя бы одна карточка"
+        },
+        {
+          "id": "t8",
+          "description": "Каталог показывает Vue"
+        },
+        {
+          "id": "t9",
+          "description": "Нет ошибок выполнения"
+        }
+      ]
+    },
+    {
+      "id": "vue-ex-router-guards",
+      "tech": "vue",
+      "title": "Защищённый маршрут",
+      "xp": 110,
+      "skills": [
+        "vue-router-skill",
+        "vue-router-guards-skill"
+      ],
+      "hints": 4,
+      "tests": [
+        {
+          "id": "t1",
+          "description": "Показана страница входа"
+        },
+        {
+          "id": "t2",
+          "description": "Заголовок принадлежит странице входа, а не админке"
+        },
+        {
+          "id": "t3",
+          "description": "Есть форма входа"
+        },
+        {
+          "id": "t4",
+          "description": "Есть поле email"
+        },
+        {
+          "id": "t5",
+          "description": "У формы два поля"
+        },
+        {
+          "id": "t6",
+          "description": "Guard перенаправил на логин"
+        },
+        {
+          "id": "t7",
+          "description": "Нет ошибок выполнения"
+        }
+      ]
+    },
+    {
+      "id": "vue-ex-pinia-cart",
+      "tech": "vue",
+      "title": "Корзина на Pinia",
+      "xp": 100,
+      "skills": [
+        "vue-pinia-basics-skill",
+        "vue-computed-skill"
+      ],
+      "hints": 4,
+      "tests": [
+        {
+          "id": "t1",
+          "description": "Корзина отрендерена"
+        },
+        {
+          "id": "t2",
+          "description": "Счётчик показывает два товара"
+        },
+        {
+          "id": "t3",
+          "description": "Сумма двух товаров"
+        },
+        {
+          "id": "t4",
+          "description": "В списке два товара"
+        },
+        {
+          "id": "t5",
+          "description": "Клик по кнопке добавления"
+        },
+        {
+          "id": "t6",
+          "description": "Счётчик вырос до трёх"
+        },
+        {
+          "id": "t7",
+          "description": "Сумма пересчиталась"
+        },
+        {
+          "id": "t8",
+          "description": "В списке три товара"
+        },
+        {
+          "id": "t9",
+          "description": "Нет ошибок в консоли"
+        }
+      ]
+    },
+    {
+      "id": "vue-ex-ts-card",
+      "tech": "vue",
+      "title": "Типизированная карточка пользователя",
+      "xp": 100,
+      "skills": [
+        "vue-typescript-basics-skill",
+        "vue-components-skill"
+      ],
+      "hints": 4,
+      "tests": [
+        {
+          "id": "t1",
+          "description": "Есть карточки пользователей"
+        },
+        {
+          "id": "t2",
+          "description": "Отрендерены обе карточки"
+        },
+        {
+          "id": "t3",
+          "description": "У администратора есть бейдж"
+        },
+        {
+          "id": "t4",
+          "description": "Карточка описывает имя и роль"
+        },
+        {
+          "id": "t5",
+          "description": "describeUser для активного админа"
+        },
+        {
+          "id": "t6",
+          "description": "describeUser для заблокированного студента"
+        },
+        {
+          "id": "t7",
+          "description": "isAdmin узнаёт администратора"
+        },
+        {
+          "id": "t8",
+          "description": "isAdmin не путает студента с админом"
+        },
+        {
+          "id": "t9",
+          "description": "Нет ошибок в консоли"
+        }
+      ]
+    },
+    {
+      "id": "vue-ex-api-states",
+      "tech": "vue",
+      "title": "Состояния ответа API",
+      "xp": 110,
+      "skills": [
+        "vue-api-fetching-skill",
+        "vue-watch-skill"
+      ],
+      "hints": 4,
+      "tests": [
+        {
+          "id": "t1",
+          "description": "Успешный ответ"
+        },
+        {
+          "id": "t2",
+          "description": "Пустой ответ"
+        },
+        {
+          "id": "t3",
+          "description": "Ошибка сервера"
+        },
+        {
+          "id": "t4",
+          "description": "Ошибка авторизации"
+        },
+        {
+          "id": "t5",
+          "description": "Интерфейс отрендерен"
+        },
+        {
+          "id": "t6",
+          "description": "Клик по кнопке загрузки"
+        },
+        {
+          "id": "t7",
+          "description": "Показано успешное состояние"
+        },
+        {
+          "id": "t8",
+          "description": "Список заполнен данными"
+        },
+        {
+          "id": "t9",
+          "description": "Клик по пустому ответу"
+        },
+        {
+          "id": "t10",
+          "description": "Показано пустое состояние"
+        },
+        {
+          "id": "t11",
+          "description": "Клик по ошибочному запросу"
+        },
+        {
+          "id": "t12",
+          "description": "Показана ошибка"
+        },
+        {
+          "id": "t13",
+          "description": "Нет ошибок в консоли"
+        }
+      ]
+    },
+    {
+      "id": "vtw-ex-team-panel",
+      "tech": "vue-tailwind",
+      "title": "Панель команды с фильтром",
+      "xp": 120,
+      "skills": [
+        "vtw-skill-tables",
+        "vtw-skill-ux-states"
+      ],
+      "hints": 5,
+      "tests": [
+        {
+          "id": "t1",
+          "description": "Есть заголовок панели"
+        },
+        {
+          "id": "t2",
+          "description": "Есть поле поиска"
+        },
+        {
+          "id": "t3",
+          "description": "У поля поиска есть Tailwind-класс rounded-lg"
+        },
+        {
+          "id": "t4",
+          "description": "Сетка карточек использует grid"
+        },
+        {
+          "id": "t5",
+          "description": "Выведены все четыре карточки"
+        },
+        {
+          "id": "t6",
+          "description": "Первая карточка — Анна (сортировка по имени)"
+        },
+        {
+          "id": "t7",
+          "description": "Карточка оформлена классами rounded-lg и border"
+        },
+        {
+          "id": "t8",
+          "description": "Статус оформлен как rounded-full"
+        },
+        {
+          "id": "t9",
+          "description": "Нет ошибок в консоли"
+        },
+        {
+          "id": "t10",
+          "description": "Отсортированы все карточки, а не только первая"
+        },
+        {
+          "id": "t11",
+          "description": "У каждого участника есть статус"
+        },
+        {
+          "id": "t12",
+          "description": "filterMembers фильтрует без учёта регистра"
+        },
+        {
+          "id": "t13",
+          "description": "filterMembers сортирует результат по имени"
+        },
+        {
+          "id": "t14",
+          "description": "filterMembers возвращает пустой массив, если совпадений нет"
+        }
+      ]
+    },
+    {
+      "id": "vtw-ex-project-form",
+      "tech": "vue-tailwind",
+      "title": "Форма нового проекта",
+      "xp": 120,
+      "skills": [
+        "vtw-skill-forms",
+        "vtw-skill-validation"
+      ],
+      "hints": 5,
+      "tests": [
+        {
+          "id": "t1",
+          "description": "Есть заголовок формы"
+        },
+        {
+          "id": "t2",
+          "description": "Есть форма"
+        },
+        {
+          "id": "t3",
+          "description": "Label связан с полем названия"
+        },
+        {
+          "id": "t4",
+          "description": "Поле названия оформлено классом border"
+        },
+        {
+          "id": "t5",
+          "description": "Email-поле имеет правильный тип"
+        },
+        {
+          "id": "t6",
+          "description": "Кнопка окрашена Tailwind-классом"
+        },
+        {
+          "id": "t7",
+          "description": "Кнопка заблокирована при невалидной форме"
+        },
+        {
+          "id": "t8",
+          "description": "Нет ошибок в консоли"
+        },
+        {
+          "id": "t9",
+          "description": "Бюджет — числовое поле с Tailwind-классом border"
+        },
+        {
+          "id": "t10",
+          "description": "Label связан с email-полем"
+        },
+        {
+          "id": "t11",
+          "description": "Label связан с полем бюджета"
+        },
+        {
+          "id": "t12",
+          "description": "validateProject находит все три ошибки"
+        },
+        {
+          "id": "t13",
+          "description": "validateProject пропускает корректную форму"
+        }
+      ]
+    },
+    {
+      "id": "vtw-ex-button-variants",
+      "tech": "vue-tailwind",
+      "title": "Кнопка с вариантами",
+      "xp": 100,
+      "skills": [
+        "vtw-skill-design-system",
+        "vtw-skill-component-api"
+      ],
+      "hints": 5,
+      "tests": [
+        {
+          "id": "t1",
+          "description": "Есть заголовок набора"
+        },
+        {
+          "id": "t2",
+          "description": "Отрисовано минимум четыре кнопки"
+        },
+        {
+          "id": "t3",
+          "description": "Есть primary-кнопка среднего размера"
+        },
+        {
+          "id": "t4",
+          "description": "Есть ghost-кнопка"
+        },
+        {
+          "id": "t5",
+          "description": "Есть danger-кнопка маленького размера"
+        },
+        {
+          "id": "t6",
+          "description": "Кнопка «Сохранить» заблокирована"
+        },
+        {
+          "id": "t7",
+          "description": "У ghost-кнопки правильный type"
+        },
+        {
+          "id": "t8",
+          "description": "Primary-кнопка окрашена"
+        },
+        {
+          "id": "t9",
+          "description": "Danger-кнопка окрашена"
+        },
+        {
+          "id": "t10",
+          "description": "Ghost-кнопка прозрачная"
+        },
+        {
+          "id": "t11",
+          "description": "Текст приходит в слот primary-кнопки"
+        },
+        {
+          "id": "t12",
+          "description": "Нет ошибок в консоли"
+        }
+      ]
+    },
+    {
+      "id": "vtw-ex-accessible-dialog",
+      "tech": "vue-tailwind",
+      "title": "Доступное модальное окно",
+      "xp": 110,
+      "skills": [
+        "vtw-skill-a11y",
+        "vtw-skill-forms"
+      ],
+      "hints": 6,
+      "tests": [
+        {
+          "id": "t1",
+          "description": "Кнопка открывает диалог"
+        },
+        {
+          "id": "t2",
+          "description": "Диалог появился в DOM"
+        },
+        {
+          "id": "t3",
+          "description": "Диалог помечен как модальный"
+        },
+        {
+          "id": "t4",
+          "description": "Диалог назван заголовком"
+        },
+        {
+          "id": "t5",
+          "description": "Заголовок диалога на месте"
+        },
+        {
+          "id": "t6",
+          "description": "У поля email есть подпись"
+        },
+        {
+          "id": "t7",
+          "description": "Поле email имеет правильный тип"
+        },
+        {
+          "id": "t8",
+          "description": "У кнопки закрытия есть доступное имя"
+        },
+        {
+          "id": "t9",
+          "description": "Отправка пустой формы"
+        },
+        {
+          "id": "t10",
+          "description": "Поле помечено как невалидное"
+        },
+        {
+          "id": "t11",
+          "description": "Ошибка связана с полем"
+        },
+        {
+          "id": "t12",
+          "description": "Текст ошибки понятен"
+        },
+        {
+          "id": "t13",
+          "description": "Нет ошибок в консоли"
+        }
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "html-structure-skill",
+      "tech": "html",
+      "name": "Структура документа",
+      "dependsOn": []
+    },
+    {
+      "id": "html-semantics-skill",
+      "tech": "html",
+      "name": "Семантика",
+      "dependsOn": [
+        "html-structure-skill"
+      ]
+    },
+    {
+      "id": "html-content-skill",
+      "tech": "html",
+      "name": "Контент и медиа",
+      "dependsOn": [
+        "html-semantics-skill"
+      ]
+    },
+    {
+      "id": "html-forms-skill",
+      "tech": "html",
+      "name": "Формы",
+      "dependsOn": [
+        "html-structure-skill"
+      ]
+    },
+    {
+      "id": "html-a11y-skill",
+      "tech": "html",
+      "name": "Доступность",
+      "dependsOn": [
+        "html-semantics-skill",
+        "html-forms-skill"
+      ]
+    },
+    {
+      "id": "html-seo-skill",
+      "tech": "html",
+      "name": "SEO-основы",
+      "dependsOn": [
+        "html-semantics-skill"
+      ]
+    },
+    {
+      "id": "html-links-skill",
+      "tech": "html",
+      "name": "Ссылки и пути",
+      "dependsOn": [
+        "html-semantics-skill",
+        "html-content-skill"
+      ]
+    },
+    {
+      "id": "html-tables-skill",
+      "tech": "html",
+      "name": "Таблицы данных",
+      "dependsOn": [
+        "html-semantics-skill"
+      ]
+    },
+    {
+      "id": "html-form-controls-skill",
+      "tech": "html",
+      "name": "Элементы управления форм",
+      "dependsOn": [
+        "html-forms-skill",
+        "html-a11y-skill"
+      ]
+    },
+    {
+      "id": "html-media-skill",
+      "tech": "html",
+      "name": "Медиа и встраивание",
+      "dependsOn": [
+        "html-content-skill",
+        "html-links-skill"
+      ]
+    },
+    {
+      "id": "css-selectors-skill",
+      "tech": "css",
+      "name": "Селекторы",
+      "dependsOn": []
+    },
+    {
+      "id": "css-cascade-skill",
+      "tech": "css",
+      "name": "Каскад и специфичность",
+      "dependsOn": [
+        "css-selectors-skill"
+      ]
+    },
+    {
+      "id": "css-inheritance-skill",
+      "tech": "css",
+      "name": "Наследование",
+      "dependsOn": [
+        "css-cascade-skill"
+      ]
+    },
+    {
+      "id": "css-box-model-skill",
+      "tech": "css",
+      "name": "Блочная модель",
+      "dependsOn": [
+        "css-selectors-skill"
+      ]
+    },
+    {
+      "id": "css-units-skill",
+      "tech": "css",
+      "name": "Единицы измерения",
+      "dependsOn": [
+        "css-box-model-skill"
+      ]
+    },
+    {
+      "id": "css-position-skill",
+      "tech": "css",
+      "name": "Позиционирование",
+      "dependsOn": [
+        "css-box-model-skill"
+      ]
+    },
+    {
+      "id": "css-flexbox-skill",
+      "tech": "css",
+      "name": "Flexbox",
+      "dependsOn": [
+        "css-box-model-skill"
+      ]
+    },
+    {
+      "id": "css-grid-skill",
+      "tech": "css",
+      "name": "Grid",
+      "dependsOn": [
+        "css-flexbox-skill"
+      ]
+    },
+    {
+      "id": "css-responsive-skill",
+      "tech": "css",
+      "name": "Адаптивность",
+      "dependsOn": [
+        "css-units-skill",
+        "css-grid-skill"
+      ]
+    },
+    {
+      "id": "css-pseudo-skill",
+      "tech": "css",
+      "name": "Псевдоклассы и псевдоэлементы",
+      "dependsOn": [
+        "css-selectors-skill"
+      ]
+    },
+    {
+      "id": "css-motion-skill",
+      "tech": "css",
+      "name": "Переходы и анимации",
+      "dependsOn": [
+        "css-pseudo-skill"
+      ]
+    },
+    {
+      "id": "css-variables-skill",
+      "tech": "css",
+      "name": "CSS-переменные",
+      "dependsOn": [
+        "css-cascade-skill",
+        "css-inheritance-skill"
+      ]
+    },
+    {
+      "id": "css-modern-skill",
+      "tech": "css",
+      "name": "Современные функции",
+      "dependsOn": [
+        "css-responsive-skill",
+        "css-variables-skill"
+      ]
+    },
+    {
+      "id": "css-flow-skill",
+      "tech": "css",
+      "name": "Поток документа",
+      "dependsOn": [
+        "css-box-model-skill"
+      ]
+    },
+    {
+      "id": "css-flexbox-deep-skill",
+      "tech": "css",
+      "name": "Flexbox: глубокая гибкость",
+      "dependsOn": [
+        "css-flexbox-skill",
+        "css-box-model-skill"
+      ]
+    },
+    {
+      "id": "css-grid-deep-skill",
+      "tech": "css",
+      "name": "Grid: продвинутые сетки",
+      "dependsOn": [
+        "css-grid-skill",
+        "css-flexbox-skill"
+      ]
+    },
+    {
+      "id": "css-container-query-skill",
+      "tech": "css",
+      "name": "Контейнерные запросы",
+      "dependsOn": [
+        "css-responsive-skill"
+      ]
+    },
+    {
+      "id": "css-animation-skill",
+      "tech": "css",
+      "name": "Анимации и переходы",
+      "dependsOn": [
+        "css-motion-skill",
+        "css-pseudo-skill"
+      ]
+    },
+    {
+      "id": "js-variables-skill",
+      "tech": "javascript",
+      "name": "Переменные и типы",
+      "dependsOn": []
+    },
+    {
+      "id": "js-operators-skill",
+      "tech": "javascript",
+      "name": "Операторы и условия",
+      "dependsOn": [
+        "js-variables-skill"
+      ]
+    },
+    {
+      "id": "js-loops-skill",
+      "tech": "javascript",
+      "name": "Циклы",
+      "dependsOn": [
+        "js-operators-skill"
+      ]
+    },
+    {
+      "id": "js-functions-skill",
+      "tech": "javascript",
+      "name": "Функции",
+      "dependsOn": [
+        "js-variables-skill"
+      ]
+    },
+    {
+      "id": "js-scope-skill",
+      "tech": "javascript",
+      "name": "Области видимости и hoisting",
+      "dependsOn": [
+        "js-functions-skill"
+      ]
+    },
+    {
+      "id": "js-arrays-skill",
+      "tech": "javascript",
+      "name": "Массивы и методы",
+      "dependsOn": [
+        "js-functions-skill"
+      ]
+    },
+    {
+      "id": "js-objects-skill",
+      "tech": "javascript",
+      "name": "Объекты и деструктуризация",
+      "dependsOn": [
+        "js-arrays-skill"
+      ]
+    },
+    {
+      "id": "js-closures-skill",
+      "tech": "javascript",
+      "name": "Замыкания и this",
+      "dependsOn": [
+        "js-scope-skill"
+      ]
+    },
+    {
+      "id": "js-dom-skill",
+      "tech": "javascript",
+      "name": "DOM",
+      "dependsOn": [
+        "js-objects-skill"
+      ]
+    },
+    {
+      "id": "js-events-skill",
+      "tech": "javascript",
+      "name": "События и формы",
+      "dependsOn": [
+        "js-dom-skill"
+      ]
+    },
+    {
+      "id": "js-modules-skill",
+      "tech": "javascript",
+      "name": "Модули",
+      "dependsOn": [
+        "js-functions-skill"
+      ]
+    },
+    {
+      "id": "js-promises-skill",
+      "tech": "javascript",
+      "name": "Promise",
+      "dependsOn": [
+        "js-functions-skill"
+      ]
+    },
+    {
+      "id": "js-async-skill",
+      "tech": "javascript",
+      "name": "async/await и Fetch",
+      "dependsOn": [
+        "js-promises-skill"
+      ]
+    },
+    {
+      "id": "js-errors-skill",
+      "tech": "javascript",
+      "name": "Ошибки и JSON",
+      "dependsOn": [
+        "js-promises-skill"
+      ]
+    },
+    {
+      "id": "js-http-skill",
+      "tech": "javascript",
+      "name": "HTTP-основы",
+      "dependsOn": [
+        "js-async-skill"
+      ]
+    },
+    {
+      "id": "js-array-basics-skill",
+      "tech": "javascript",
+      "name": "Массивы: индексы и мутация",
+      "dependsOn": [
+        "js-variables-skill"
+      ]
+    },
+    {
+      "id": "js-array-iteration-skill",
+      "tech": "javascript",
+      "name": "Перебор массивов",
+      "dependsOn": [
+        "js-array-basics-skill",
+        "js-loops-skill",
+        "js-functions-skill"
+      ]
+    },
+    {
+      "id": "js-array-methods-skill",
+      "tech": "javascript",
+      "name": "Методы преобразования",
+      "dependsOn": [
+        "js-array-iteration-skill",
+        "js-functions-skill"
+      ]
+    },
+    {
+      "id": "js-array-sort-skill",
+      "tech": "javascript",
+      "name": "Сортировка и поиск",
+      "dependsOn": [
+        "js-array-methods-skill"
+      ]
+    },
+    {
+      "id": "js-object-deep-skill",
+      "tech": "javascript",
+      "name": "Объекты: ключи и копии",
+      "dependsOn": [
+        "js-objects-skill",
+        "js-array-methods-skill"
+      ]
+    },
+    {
+      "id": "js-promise-deep-skill",
+      "tech": "javascript",
+      "name": "Промисы и цепочки",
+      "dependsOn": [
+        "js-promises-skill",
+        "js-functions-skill"
+      ]
+    },
+    {
+      "id": "js-fetch-skill",
+      "tech": "javascript",
+      "name": "Fetch и ответы API",
+      "dependsOn": [
+        "js-promise-deep-skill",
+        "js-http-skill"
+      ]
+    },
+    {
+      "id": "js-module-system-skill",
+      "tech": "javascript",
+      "name": "Модульная система",
+      "dependsOn": [
+        "js-functions-skill",
+        "js-scope-skill"
+      ]
+    },
+    {
+      "id": "tw-utility-skill",
+      "tech": "tailwind",
+      "name": "Utility-first подход",
+      "dependsOn": []
+    },
+    {
+      "id": "tw-spacing-skill",
+      "tech": "tailwind",
+      "name": "Пространство и размеры",
+      "dependsOn": [
+        "tw-utility-skill"
+      ]
+    },
+    {
+      "id": "tw-color-type-skill",
+      "tech": "tailwind",
+      "name": "Цвет и типографика",
+      "dependsOn": [
+        "tw-utility-skill"
+      ]
+    },
+    {
+      "id": "tw-border-shadow-skill",
+      "tech": "tailwind",
+      "name": "Границы и тени",
+      "dependsOn": [
+        "tw-color-type-skill"
+      ]
+    },
+    {
+      "id": "tw-flex-grid-skill",
+      "tech": "tailwind",
+      "name": "Flex и Grid",
+      "dependsOn": [
+        "tw-spacing-skill"
+      ]
+    },
+    {
+      "id": "tw-position-skill",
+      "tech": "tailwind",
+      "name": "Позиционирование",
+      "dependsOn": [
+        "tw-flex-grid-skill"
+      ]
+    },
+    {
+      "id": "tw-responsive-skill",
+      "tech": "tailwind",
+      "name": "Адаптивность",
+      "dependsOn": [
+        "tw-flex-grid-skill"
+      ]
+    },
+    {
+      "id": "tw-state-skill",
+      "tech": "tailwind",
+      "name": "Состояния интерфейса",
+      "dependsOn": [
+        "tw-responsive-skill"
+      ]
+    },
+    {
+      "id": "tw-dark-skill",
+      "tech": "tailwind",
+      "name": "Тёмная тема",
+      "dependsOn": [
+        "tw-state-skill"
+      ]
+    },
+    {
+      "id": "tw-motion-skill",
+      "tech": "tailwind",
+      "name": "Переходы и анимации",
+      "dependsOn": [
+        "tw-state-skill"
+      ]
+    },
+    {
+      "id": "tw-theme-skill",
+      "tech": "tailwind",
+      "name": "Тема и токены",
+      "dependsOn": [
+        "tw-color-type-skill",
+        "tw-responsive-skill"
+      ]
+    },
+    {
+      "id": "tw-components-skill",
+      "tech": "tailwind",
+      "name": "Компонентные паттерны",
+      "dependsOn": [
+        "tw-theme-skill"
+      ]
+    },
+    {
+      "id": "tw-architecture-skill",
+      "tech": "tailwind",
+      "name": "Организация интерфейсов",
+      "dependsOn": [
+        "tw-components-skill"
+      ]
+    },
+    {
+      "id": "tw-design-system-skill",
+      "tech": "tailwind",
+      "name": "Дизайн-система",
+      "dependsOn": [
+        "tw-components-skill",
+        "tw-architecture-skill"
+      ]
+    },
+    {
+      "id": "tw-container-skill",
+      "tech": "tailwind",
+      "name": "Container queries и медиа",
+      "dependsOn": [
+        "tw-position-skill"
+      ]
+    },
+    {
+      "id": "tw-reuse-skill",
+      "tech": "tailwind",
+      "name": "Переиспользование стилей",
+      "dependsOn": [
+        "tw-components-skill"
+      ]
+    },
+    {
+      "id": "tw-form-skill",
+      "tech": "tailwind",
+      "name": "Формы и состояния полей",
+      "dependsOn": [
+        "tw-state-skill"
+      ]
+    },
+    {
+      "id": "vue-basics-skill",
+      "tech": "vue",
+      "name": "Основы Vue",
+      "dependsOn": []
+    },
+    {
+      "id": "vue-lifecycle-skill",
+      "tech": "vue",
+      "name": "Жизненный цикл",
+      "dependsOn": [
+        "vue-basics-skill"
+      ]
+    },
+    {
+      "id": "vue-ref-skill",
+      "tech": "vue",
+      "name": "ref",
+      "dependsOn": [
+        "vue-basics-skill"
+      ]
+    },
+    {
+      "id": "vue-reactive-skill",
+      "tech": "vue",
+      "name": "reactive",
+      "dependsOn": [
+        "vue-ref-skill"
+      ]
+    },
+    {
+      "id": "vue-computed-skill",
+      "tech": "vue",
+      "name": "computed",
+      "dependsOn": [
+        "vue-ref-skill",
+        "vue-reactive-skill"
+      ]
+    },
+    {
+      "id": "vue-watch-skill",
+      "tech": "vue",
+      "name": "watch и watchEffect",
+      "dependsOn": [
+        "vue-computed-skill"
+      ]
+    },
+    {
+      "id": "vue-components-skill",
+      "tech": "vue",
+      "name": "Компоненты",
+      "dependsOn": [
+        "vue-basics-skill"
+      ]
+    },
+    {
+      "id": "vue-props-emits-skill",
+      "tech": "vue",
+      "name": "props и emits",
+      "dependsOn": [
+        "vue-components-skill"
+      ]
+    },
+    {
+      "id": "vue-slots-skill",
+      "tech": "vue",
+      "name": "Слоты",
+      "dependsOn": [
+        "vue-components-skill"
+      ]
+    },
+    {
+      "id": "vue-provide-inject-skill",
+      "tech": "vue",
+      "name": "provide/inject",
+      "dependsOn": [
+        "vue-components-skill"
+      ]
+    },
+    {
+      "id": "vue-composables-skill",
+      "tech": "vue",
+      "name": "Composables",
+      "dependsOn": [
+        "vue-ref-skill",
+        "vue-lifecycle-skill"
+      ]
+    },
+    {
+      "id": "vue-router-skill",
+      "tech": "vue",
+      "name": "Vue Router",
+      "dependsOn": [
+        "vue-components-skill"
+      ]
+    },
+    {
+      "id": "vue-pinia-skill",
+      "tech": "vue",
+      "name": "Pinia",
+      "dependsOn": [
+        "vue-ref-skill",
+        "vue-components-skill"
+      ]
+    },
+    {
+      "id": "vue-api-skill",
+      "tech": "vue",
+      "name": "REST API и формы",
+      "dependsOn": [
+        "vue-composables-skill",
+        "vue-pinia-skill"
+      ]
+    },
+    {
+      "id": "vue-router-guards-skill",
+      "tech": "vue",
+      "name": "Навигационные guards",
+      "dependsOn": [
+        "vue-router-skill"
+      ]
+    },
+    {
+      "id": "vue-router-arch-skill",
+      "tech": "vue",
+      "name": "Архитектура маршрутизации",
+      "dependsOn": [
+        "vue-router-guards-skill",
+        "vue-pinia-skill"
+      ]
+    },
+    {
+      "id": "vue-router-params-skill",
+      "tech": "vue",
+      "name": "Параметры и query",
+      "dependsOn": [
+        "vue-router-skill"
+      ]
+    },
+    {
+      "id": "vue-router-meta-skill",
+      "tech": "vue",
+      "name": "Meta и архитектура маршрутов",
+      "dependsOn": [
+        "vue-router-skill"
+      ]
+    },
+    {
+      "id": "vue-pinia-basics-skill",
+      "tech": "vue",
+      "name": "Pinia: основы",
+      "dependsOn": [
+        "vue-ref-skill",
+        "vue-reactive-skill"
+      ]
+    },
+    {
+      "id": "vue-pinia-architecture-skill",
+      "tech": "vue",
+      "name": "Pinia: архитектура",
+      "dependsOn": [
+        "vue-pinia-basics-skill",
+        "vue-router-skill"
+      ]
+    },
+    {
+      "id": "vue-typescript-basics-skill",
+      "tech": "vue",
+      "name": "TypeScript в Vue",
+      "dependsOn": [
+        "vue-components-skill",
+        "vue-props-emits-skill"
+      ]
+    },
+    {
+      "id": "vue-typescript-composables-skill",
+      "tech": "vue",
+      "name": "TypeScript: composables и API",
+      "dependsOn": [
+        "vue-typescript-basics-skill",
+        "vue-composables-skill"
+      ]
+    },
+    {
+      "id": "vue-api-fetching-skill",
+      "tech": "vue",
+      "name": "Загрузка данных",
+      "dependsOn": [
+        "js-async-skill",
+        "vue-typescript-basics-skill"
+      ]
+    },
+    {
+      "id": "vue-api-auth-skill",
+      "tech": "vue",
+      "name": "Авторизация и API",
+      "dependsOn": [
+        "vue-api-fetching-skill",
+        "vue-pinia-basics-skill",
+        "vue-router-guards-skill"
+      ]
+    },
+    {
+      "id": "vtw-skill-project-design",
+      "tech": "vue-tailwind",
+      "name": "Проектирование приложения",
+      "dependsOn": []
+    },
+    {
+      "id": "vtw-skill-layers",
+      "tech": "vue-tailwind",
+      "name": "Разделение слоёв",
+      "dependsOn": [
+        "vtw-skill-project-design"
+      ]
+    },
+    {
+      "id": "vtw-skill-api-client",
+      "tech": "vue-tailwind",
+      "name": "API-клиент и сервисы",
+      "dependsOn": [
+        "vtw-skill-layers"
+      ]
+    },
+    {
+      "id": "vtw-skill-state",
+      "tech": "vue-tailwind",
+      "name": "Управление состоянием",
+      "dependsOn": [
+        "vtw-skill-layers"
+      ]
+    },
+    {
+      "id": "vtw-skill-auth",
+      "tech": "vue-tailwind",
+      "name": "Авторизация и права",
+      "dependsOn": [
+        "vtw-skill-state",
+        "vtw-skill-api-client"
+      ]
+    },
+    {
+      "id": "vtw-skill-errors",
+      "tech": "vue-tailwind",
+      "name": "Обработка ошибок",
+      "dependsOn": [
+        "vtw-skill-api-client"
+      ]
+    },
+    {
+      "id": "vtw-skill-forms",
+      "tech": "vue-tailwind",
+      "name": "Сложные формы",
+      "dependsOn": [
+        "vtw-skill-state"
+      ]
+    },
+    {
+      "id": "vtw-skill-validation",
+      "tech": "vue-tailwind",
+      "name": "Валидация",
+      "dependsOn": [
+        "vtw-skill-forms"
+      ]
+    },
+    {
+      "id": "vtw-skill-tables",
+      "tech": "vue-tailwind",
+      "name": "Таблицы данных",
+      "dependsOn": [
+        "vtw-skill-state"
+      ]
+    },
+    {
+      "id": "vtw-skill-ux-states",
+      "tech": "vue-tailwind",
+      "name": "Состояния интерфейса",
+      "dependsOn": [
+        "vtw-skill-tables",
+        "vtw-skill-errors"
+      ]
+    },
+    {
+      "id": "vtw-skill-testing",
+      "tech": "vue-tailwind",
+      "name": "Тестирование",
+      "dependsOn": [
+        "vtw-skill-project-design"
+      ]
+    },
+    {
+      "id": "vtw-skill-refactoring",
+      "tech": "vue-tailwind",
+      "name": "Рефакторинг",
+      "dependsOn": [
+        "vtw-skill-testing"
+      ]
+    },
+    {
+      "id": "vtw-skill-git",
+      "tech": "vue-tailwind",
+      "name": "Git-дисциплина",
+      "dependsOn": []
+    },
+    {
+      "id": "vtw-skill-build-deploy",
+      "tech": "vue-tailwind",
+      "name": "Сборка и деплой",
+      "dependsOn": [
+        "vtw-skill-git"
+      ]
+    },
+    {
+      "id": "vtw-skill-design-system",
+      "tech": "vue-tailwind",
+      "name": "Дизайн-система",
+      "dependsOn": [
+        "vtw-skill-project-design",
+        "vtw-skill-layers"
+      ]
+    },
+    {
+      "id": "vtw-skill-component-api",
+      "tech": "vue-tailwind",
+      "name": "API компонентов",
+      "dependsOn": [
+        "vtw-skill-design-system"
+      ]
+    },
+    {
+      "id": "vtw-skill-performance",
+      "tech": "vue-tailwind",
+      "name": "Производительность",
+      "dependsOn": [
+        "vtw-skill-state",
+        "vtw-skill-build-deploy"
+      ]
+    },
+    {
+      "id": "vtw-skill-a11y",
+      "tech": "vue-tailwind",
+      "name": "Доступность интерфейсов",
+      "dependsOn": [
+        "vtw-skill-forms",
+        "vtw-skill-ux-states"
+      ]
+    }
+  ],
+  "achievements": [
+    {
+      "id": "ach-first-lesson",
+      "title": "Первый шаг",
+      "description": "Заверши свой первый урок.",
+      "icon": "book",
+      "xp": 20,
+      "rule": "first-lesson"
+    },
+    {
+      "id": "ach-lessons-5",
+      "title": "Ученик академии",
+      "description": "Заверши пять уроков.",
+      "icon": "star",
+      "xp": 40,
+      "rule": "lessons-5"
+    },
+    {
+      "id": "ach-lessons-15",
+      "title": "Опытный практик",
+      "description": "Заверши пятнадцать уроков.",
+      "icon": "trophy",
+      "xp": 80,
+      "rule": "lessons-15"
+    },
+    {
+      "id": "ach-perfect-quiz",
+      "title": "Чистое понимание",
+      "description": "Ответь без ошибок на все вопросы квиза.",
+      "icon": "target",
+      "xp": 30,
+      "rule": "perfect-quiz"
+    },
+    {
+      "id": "ach-first-exercise",
+      "title": "Первый код",
+      "description": "Пройди первое упражнение в лаборатории.",
+      "icon": "code",
+      "xp": 30,
+      "rule": "first-exercise"
+    },
+    {
+      "id": "ach-exercises-5",
+      "title": "Рука разработчика",
+      "description": "Пройди пять упражнений.",
+      "icon": "bolt",
+      "xp": 70,
+      "rule": "exercises-5"
+    },
+    {
+      "id": "ach-project-stage",
+      "title": "Строитель",
+      "description": "Заверши первый этап учебного проекта.",
+      "icon": "shield",
+      "xp": 40,
+      "rule": "first-project-stage"
+    },
+    {
+      "id": "ach-level-5",
+      "title": "Пятый уровень",
+      "description": "Достигни пятого уровня разработчика.",
+      "icon": "spark",
+      "xp": 60,
+      "rule": "level-5"
+    },
+    {
+      "id": "ach-streak-3",
+      "title": "Серия",
+      "description": "Занимайся три дня подряд.",
+      "icon": "flame",
+      "xp": 40,
+      "rule": "streak-3"
+    },
+    {
+      "id": "ach-skills-10",
+      "title": "Широкий профиль",
+      "description": "Освой десять навыков хотя бы до уровня «с помощью».",
+      "icon": "network",
+      "xp": 60,
+      "rule": "skills-10"
+    },
+    {
+      "id": "ach-reviews-5",
+      "title": "Память",
+      "description": "Пройди пять повторений.",
+      "icon": "refresh",
+      "xp": 50,
+      "rule": "reviews-5"
+    },
+    {
+      "id": "ach-all-territories",
+      "title": "Путешественник",
+      "description": "Заверши урок в каждой из шести территорий.",
+      "icon": "map",
+      "xp": 100,
+      "rule": "all-territories"
+    },
+    {
+      "id": "ach-notes-5",
+      "title": "Конспект",
+      "description": "Сохрани заметки к пяти урокам.",
+      "icon": "note",
+      "xp": 30,
+      "rule": "notes-5"
+    }
+  ],
+  "projects": [
+    {
+      "id": "project-catalog",
+      "title": "Интерактивный каталог",
+      "xp": 200,
+      "stages": [
+        {
+          "id": "catalog-1",
+          "skills": []
+        },
+        {
+          "id": "catalog-2",
+          "skills": []
+        },
+        {
+          "id": "catalog-3",
+          "skills": []
+        },
+        {
+          "id": "catalog-4",
+          "skills": []
+        }
+      ]
+    },
+    {
+      "id": "project-store",
+      "title": "Витрина интернет-магазина",
+      "xp": 280,
+      "stages": [
+        {
+          "id": "store-1",
+          "skills": []
+        },
+        {
+          "id": "store-2",
+          "skills": []
+        },
+        {
+          "id": "store-3",
+          "skills": []
+        },
+        {
+          "id": "store-4",
+          "skills": []
+        }
+      ]
+    },
+    {
+      "id": "project-tasks",
+      "title": "Task Manager",
+      "xp": 350,
+      "stages": [
+        {
+          "id": "tasks-1",
+          "skills": []
+        },
+        {
+          "id": "tasks-2",
+          "skills": []
+        },
+        {
+          "id": "tasks-3",
+          "skills": []
+        },
+        {
+          "id": "tasks-4",
+          "skills": []
+        }
+      ]
+    },
+    {
+      "id": "project-admin",
+      "title": "Admin Dashboard",
+      "xp": 450,
+      "stages": [
+        {
+          "id": "admin-1",
+          "skills": []
+        },
+        {
+          "id": "admin-2",
+          "skills": []
+        },
+        {
+          "id": "admin-3",
+          "skills": []
+        },
+        {
+          "id": "admin-4",
+          "skills": []
+        },
+        {
+          "id": "admin-5",
+          "skills": []
+        }
+      ]
+    },
+    {
+      "id": "project-full",
+      "title": "Полноценное приложение",
+      "xp": 600,
+      "stages": [
+        {
+          "id": "full-1",
+          "skills": []
+        },
+        {
+          "id": "full-2",
+          "skills": []
+        },
+        {
+          "id": "full-3",
+          "skills": []
+        },
+        {
+          "id": "full-4",
+          "skills": []
+        },
+        {
+          "id": "full-5",
+          "skills": []
+        }
+      ]
+    },
+    {
+      "id": "project-router",
+      "title": "Магазин на Vue Router",
+      "xp": 480,
+      "stages": [
+        {
+          "id": "router-1",
+          "skills": []
+        },
+        {
+          "id": "router-2",
+          "skills": []
+        },
+        {
+          "id": "router-3",
+          "skills": []
+        },
+        {
+          "id": "router-4",
+          "skills": []
+        },
+        {
+          "id": "router-5",
+          "skills": []
+        }
+      ]
+    }
+  ]
+}

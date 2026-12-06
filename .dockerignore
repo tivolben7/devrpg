@@ -1,0 +1,13 @@
+node_modules
+dist
+.audit
+.git
+backend/vendor
+backend/node_modules
+backend/storage/logs/*
+backend/storage/framework/cache/*
+backend/storage/framework/sessions/*
+backend/storage/framework/views/*
+backend/.env
+backend/database/database.sqlite
+**/.DS_Store
