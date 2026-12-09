@@ -19,6 +19,7 @@ class UpdateSettingsRequest extends FormRequest
             'sidebarCollapsed' => ['sometimes', 'boolean'],
             'lessonFontSize' => ['sometimes', Rule::in(['normal', 'large'])],
             'motion' => ['sometimes', Rule::in(['full', 'reduced'])],
+            'explanationMode' => ['sometimes', Rule::in(['standard', 'beginner'])],
         ];
     }
 }

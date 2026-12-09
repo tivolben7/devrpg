@@ -457,6 +457,26 @@ async function onSyncNow(): Promise<void> {
                 </button>
               </div>
             </div>
+            <div>
+              <p class="mb-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-ink-mute">Режим объяснения</p>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button
+                  class="rounded-lg border px-2 py-2 text-[11px] font-medium"
+                  :class="settings.explanationMode === 'standard' ? 'border-accent/40 bg-accent/10 text-accent' : 'border-line text-ink-soft'"
+                  @click="settings.setExplanationMode('standard')"
+                >
+                  Базовый
+                </button>
+                <button
+                  class="rounded-lg border px-2 py-2 text-[11px] font-medium"
+                  :class="settings.explanationMode === 'beginner' ? 'border-accent-3/40 bg-accent-3/10 text-accent-3' : 'border-line text-ink-soft'"
+                  @click="settings.setExplanationMode('beginner')"
+                >
+                  С нуля
+                </button>
+              </div>
+              <p class="mt-1 text-[10px] leading-relaxed text-ink-mute">«С нуля» подробнее объясняет термины в уроках.</p>
+            </div>
             <button class="btn btn-ghost w-full" @click="openDiagnostic">
               <Icon name="compass" :size="13" />
               Пройти диагностику заново

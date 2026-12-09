@@ -54,6 +54,9 @@ class ProfileService
         if (isset($payload['motion']) && in_array($payload['motion'], ['full', 'reduced'], true)) {
             $settings->motion = $payload['motion'];
         }
+        if (isset($payload['explanationMode']) && in_array($payload['explanationMode'], ['standard', 'beginner'], true)) {
+            $settings->explanation_mode = $payload['explanationMode'];
+        }
         $settings->save();
 
         return [
@@ -61,6 +64,7 @@ class ProfileService
             'sidebarCollapsed' => (bool) $settings->sidebar_collapsed,
             'lessonFontSize' => $settings->lesson_font_size,
             'motion' => $settings->motion,
+            'explanationMode' => $settings->explanation_mode,
         ];
     }
 }

@@ -4,12 +4,14 @@ import { readStorage, writeStorage } from '@/lib/storage'
 import { enqueue } from '@/lib/sync-queue'
 
 type Theme = 'dark' | 'light'
+export type ExplanationMode = 'standard' | 'beginner'
 
 interface SettingsState {
   theme: Theme
   sidebarCollapsed: boolean
   lessonFontSize: 'normal' | 'large'
   motion: 'full' | 'reduced'
+  explanationMode: ExplanationMode
 }
 
 const KEY = 'dra.settings.v1'
@@ -24,6 +26,7 @@ function defaults(): SettingsState {
     sidebarCollapsed: false,
     lessonFontSize: 'normal',
     motion: 'full',
+    explanationMode: 'standard',
   }
 }
 
@@ -35,8 +38,10 @@ export const useSettingsStore = defineStore('settings', () => {
   const sidebarCollapsed = ref(initial.sidebarCollapsed)
   const lessonFontSize = ref(initial.lessonFontSize)
   const motion = ref(initial.motion)
+  const explanationMode = ref<ExplanationMode>(initial.explanationMode)
 
   const isDark = computed(() => theme.value === 'dark')
+  const isBeginnerMode = computed(() => explanationMode.value === 'beginner')
 
   function applyTheme(): void {
     if (typeof document === 'undefined') return
@@ -55,51 +60,51 @@ export const useSettingsStore = defineStore('settings', () => {
     lessonFontSize.value = size
   }
 
-  let lastRemote: string | null = null
+  function setExplanationMode(mode: ExplanationMode): void {
+    explanationMode.value = mode
+  }
 
-  /** Применяет настройки с сервера, не отправляя их обратно в очередь синхронизации. */
-  function applyRemote(remote: SettingsState): void {
-    theme.value = remote.theme
-    sidebarCollapsed.value = remote.sidebarCollapsed
-    lessonFontSize.value = remote.lessonFontSize
-    motion.value = remote.motion
-    lastRemote = JSON.stringify({
+  function toggleExplanationMode(): void {
+    explanationMode.value = explanationMode.value === 'standard' ? 'beginner' : 'standard'
+  }
+
+  function payload(): SettingsState {
+    return {
       theme: theme.value,
       sidebarCollapsed: sidebarCollapsed.value,
       lessonFontSize: lessonFontSize.value,
       motion: motion.value,
-    })
+      explanationMode: explanationMode.value,
+    }
+  }
+
+  let lastRemote: string | null = null
+
+  /** Применяет настройки с сервера, не отправляя их обратно в очередь синхронизации. */
+  function applyRemote(remote: Partial<SettingsState>): void {
+    if (remote.theme) theme.value = remote.theme
+    if (typeof remote.sidebarCollapsed === 'boolean') sidebarCollapsed.value = remote.sidebarCollapsed
+    if (remote.lessonFontSize) lessonFontSize.value = remote.lessonFontSize
+    if (remote.motion) motion.value = remote.motion
+    if (remote.explanationMode) explanationMode.value = remote.explanationMode
+    lastRemote = JSON.stringify(payload())
   }
 
   applyTheme()
 
   watch(
-    [theme, sidebarCollapsed, lessonFontSize, motion],
+    [theme, sidebarCollapsed, lessonFontSize, motion, explanationMode],
     () => {
       applyTheme()
-      writeStorage(KEY, {
-        theme: theme.value,
-        sidebarCollapsed: sidebarCollapsed.value,
-        lessonFontSize: lessonFontSize.value,
-        motion: motion.value,
-      } satisfies SettingsState)
+      const current = payload()
+      writeStorage(KEY, current)
 
-      const current = JSON.stringify({
-        theme: theme.value,
-        sidebarCollapsed: sidebarCollapsed.value,
-        lessonFontSize: lessonFontSize.value,
-        motion: motion.value,
-      })
-      if (lastRemote === current) {
+      const serialized = JSON.stringify(current)
+      if (lastRemote === serialized) {
         lastRemote = null
         return
       }
-      enqueue('settings.update', {
-        theme: theme.value,
-        sidebarCollapsed: sidebarCollapsed.value,
-        lessonFontSize: lessonFontSize.value,
-        motion: motion.value,
-      })
+      enqueue('settings.update', { ...current })
     },
     { immediate: true },
   )
@@ -109,10 +114,14 @@ export const useSettingsStore = defineStore('settings', () => {
     sidebarCollapsed,
     lessonFontSize,
     motion,
+    explanationMode,
     isDark,
+    isBeginnerMode,
     toggleTheme,
     toggleSidebar,
     setLessonFontSize,
+    setExplanationMode,
+    toggleExplanationMode,
     applyRemote,
   }
 })

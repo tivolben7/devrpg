@@ -79,6 +79,7 @@ export interface ServerSnapshot extends PersistedProgress {
     sidebarCollapsed: boolean
     lessonFontSize: 'normal' | 'large'
     motion: 'full' | 'reduced'
+    explanationMode?: 'standard' | 'beginner'
   }
   profile?: { displayName: string | null; goal: string | null; bio: string | null; avatarColor: string }
   user?: { id: number; name: string; email: string; role: string }

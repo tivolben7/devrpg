@@ -11,6 +11,7 @@ import {
 } from '@/data/curriculum'
 import { useProgressStore } from '@/stores/progress'
 import { useSettingsStore } from '@/stores/settings'
+import { glossaryForTexts } from '@/lib/glossary'
 import Icon from '@/components/ui/Icon.vue'
 import ProgressBar from '@/components/ui/ProgressBar.vue'
 import TerritoryBadge from '@/components/ui/TerritoryBadge.vue'
@@ -66,6 +67,19 @@ function sectionLabel(section: LessonSection): string {
 const readingPercent = computed(() =>
   lesson.value?.sections.length ? Math.round(((activeSection.value + 1) / lesson.value.sections.length) * 100) : 0,
 )
+
+const beginner = computed(() => settings.isBeginnerMode)
+
+/** Все термины урока для бокового словаря. */
+const lessonGlossary = computed(() => {
+  const texts: string[] = []
+  for (const section of lesson.value?.sections ?? []) {
+    if ('body' in section && typeof section.body === 'string') texts.push(section.body)
+    if (section.type === 'steps') texts.push(...section.items.map((item) => `${item.title} ${item.body}`))
+    if (section.type === 'text' && section.beginnerBody) texts.push(section.beginnerBody)
+  }
+  return glossaryForTexts(texts)
+})
 
 function setupObserver(): void {
   observer?.disconnect()
@@ -188,6 +202,14 @@ onBeforeUnmount(() => {
       </div>
     </header>
 
+    <div
+      v-if="beginner"
+      class="flex items-center gap-2 rounded-2xl border border-accent-3/25 bg-accent-3/5 px-4 py-2.5 text-xs text-ink-soft"
+    >
+      <Icon name="sparkles" :size="14" class="shrink-0 text-accent-3" />
+      Режим «с нуля»: незнакомые термины объясняются под материалом, а словарь урока доступен справа.
+    </div>
+
     <div v-if="showSavedBanner" class="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-accent/25 bg-accent/5 px-4 py-2.5">
       <p class="text-xs text-ink-soft">Ты останавливался на разделе {{ savedPosition + 1 }}. Продолжить с этого места?</p>
       <button class="btn btn-ghost !py-1.5 text-[11px]" @click="scrollToSection(savedPosition); showSavedBanner = false">
@@ -218,7 +240,7 @@ onBeforeUnmount(() => {
             :data-lesson-section="index"
             class="scroll-mt-24"
           >
-            <LessonBlock :section="section" />
+            <LessonBlock :section="section" :beginner="beginner" />
           </div>
 
           <QuizPanel v-if="lesson.quiz.length" :lesson="lesson" :quiz="lesson.quiz" />
@@ -267,6 +289,44 @@ onBeforeUnmount(() => {
       </div>
 
       <aside class="space-y-4 lg:sticky lg:top-20 lg:self-start">
+        <div class="panel p-4">
+          <div class="mb-2 flex items-center justify-between gap-2">
+            <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-ink-mute">Режим объяснения</p>
+            <Icon name="eye" :size="12" class="text-ink-mute" />
+          </div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button
+              class="rounded-lg border px-2 py-2 text-[11px] font-medium"
+              :class="!beginner ? 'border-accent/40 bg-accent/10 text-accent' : 'border-line text-ink-soft'"
+              @click="settings.setExplanationMode('standard')"
+            >
+              Базовый
+            </button>
+            <button
+              class="rounded-lg border px-2 py-2 text-[11px] font-medium"
+              :class="beginner ? 'border-accent-3/40 bg-accent-3/10 text-accent-3' : 'border-line text-ink-soft'"
+              @click="settings.setExplanationMode('beginner')"
+            >
+              С нуля
+            </button>
+          </div>
+          <p class="mt-1.5 text-[10px] leading-relaxed text-ink-mute">
+            «С нуля» добавляет пояснения терминов и развёрнутые объяснения.
+          </p>
+        </div>
+
+        <details v-if="lessonGlossary.length" class="panel p-4">
+          <summary class="cursor-pointer text-[10px] font-bold uppercase tracking-[0.18em] text-ink-mute">
+            Словарь урока · {{ lessonGlossary.length }}
+          </summary>
+          <dl class="mt-2.5 space-y-2">
+            <div v-for="entry in lessonGlossary" :key="entry.term">
+              <dt class="font-mono text-[10.5px] font-bold text-ink">{{ entry.term }}</dt>
+              <dd class="mt-0.5 text-[10.5px] leading-relaxed text-ink-soft">{{ entry.explanation }}</dd>
+            </div>
+          </dl>
+        </details>
+
         <div class="panel hidden p-4 lg:block">
           <div class="mb-2 flex items-center justify-between">
             <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-ink-mute">Содержание</p>

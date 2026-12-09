@@ -898,6 +898,600 @@ console.log(double.value)`,
       xp: 60,
     },
     {
+      id: 'vue-directives-binding',
+      moduleId: 'vue-mod-reactivity',
+      territoryId: 'vue',
+      title: 'Директивы: интерполяция и v-bind',
+      summary:
+        'Что такое директива, чем {{ }} отличается от v-bind, как привязывать атрибуты, классы и стили и почему шаблон должен оставаться простым.',
+      duration: 24,
+      goals: [
+        'Понять, что такое директива и как она выглядит в шаблоне',
+        'Выводить данные через интерполяцию и строить выражения',
+        'Привязывать атрибуты через v-bind и его сокращение :',
+        'Управлять class и style объектами и массивами',
+        'Осознанно ограничивать логику в шаблоне',
+      ],
+      sections: [
+        {
+          type: 'text',
+          title: 'Что такое директива',
+          body: `Директива (directive) — специальный атрибут с префиксом \`v-\`, который даёт Vue команду что-то сделать с элементом: вставить текст, привязать атрибут, показать элемент по условию или повторить его в списке.
+
+У директивы есть имя, необязательный аргумент и значение-выражение:
+- \`v-if="isOpen"\` — показать элемент при истинном условии;
+- \`v-bind:href="url"\` — привязать атрибут href к переменной;
+- \`v-on:click="save"\` — повесить обработчик события.
+
+Часть директив имеет сокращения: \`v-bind:href\` → \`:href\`, \`v-on:click\` → \`@click\`. Значение директивы — не строка, а JavaScript-выражение, которое Vue вычисляет в контексте компонента: \`isOpen\`, \`url\` и \`save\` берутся из \`setup\`.`,
+          beginnerBody: `Директива — это команда для Vue, записанная прямо в HTML-атрибуте. Она всегда начинается с \`v-\`, например \`v-if\`.
+
+У команды есть значение в кавычках: \`v-if="isOpen"\`. Vue читает \`isOpen\` как переменную компонента, а не как текст. Истинно условие — элемент отрисуется, ложно — исчезнет.
+
+Самые частые директивы: \`v-if\` (условие), \`v-for\` (повтор), \`v-bind\` (привязка атрибута), \`v-on\` (событие), \`v-model\` (поле формы).`,
+        },
+        {
+          type: 'code',
+          title: 'Интерполяция и выражения',
+          language: 'vue',
+          code: `<script setup>
+import { ref } from 'vue'
+
+const user = ref({ name: 'Ада', role: 'admin' })
+const count = ref(3)
+</script>
+
+<template>
+  <p>{{ user.name }} — {{ user.role }}</p>
+  <p>Задач: {{ count }}</p>
+  <p>Удвоенно: {{ count * 2 }}</p>
+  <p>{{ count > 2 ? 'много' : 'мало' }}</p>
+</template>`,
+          caption: 'Двойные фигурные скобки вставляют результат выражения в текст. Внутри допустимы арифметика, сравнения и тернарный оператор.',
+        },
+        {
+          type: 'text',
+          title: 'Выражение, а не программа',
+          body: `Внутри \`{{ }}\` и в значениях директив работает **выражение**, а не произвольная программа. Выражение возвращает значение: \`count + 1\`, \`user.name\`, \`items.length > 0 ? 'есть' : 'пусто'\`.
+
+Нельзя:
+- объявлять переменные: \`{{ let x = 1 }}\`;
+- писать инструкции: \`{{ if (a) { b } }}\`;
+- выполнять несколько команд через точку с запятой.
+
+Можно читать данные компонента, вызывать методы, использовать тернарный оператор и встроенные глобалы вроде \`Math\` и \`JSON\`. Но даже разрешённое не стоит превращать в мини-программу: шаблон должен читаться как разметка.`,
+          beginnerBody: `Не любой JavaScript допустим внутри фигурных скобок. Там должно быть одно выражение, у которого есть результат: число, строка, объект.
+
+\`{{ price * 2 }}\` — можно: получится число.
+\`{{ if (price) { ... } }}\` — нельзя: \`if\` это инструкция, а не выражение.
+
+Простое правило: если код нельзя положить в \`console.log(...)\` и получить значение, в шаблоне он не сработает.`,
+        },
+        {
+          type: 'compare',
+          title: 'Два способа вывести данные',
+          language: 'vue',
+          left: {
+            title: 'Интерполяция {{ }}',
+            body: 'Вставляет значение в текст элемента. В атрибутах не работает: href="{{ url }}" не станет ссылкой, Vue не подставляет выражения внутрь атрибутов.',
+            code: `<a href="{{ url }}">Ссылка</a>`,
+          },
+          right: {
+            title: 'v-bind',
+            body: 'Привязывает выражение к атрибуту. Vue вычисляет его при каждом обновлении и сам меняет DOM.',
+            code: `<a :href="url">Ссылка</a>`,
+          },
+        },
+        {
+          type: 'code',
+          title: 'v-bind и сокращение :',
+          language: 'vue',
+          code: `<script setup>
+import { ref } from 'vue'
+
+const imageUrl = ref('https://example.com/vue.png')
+const isActive = ref(true)
+const isDisabled = ref(false)
+const link = ref({ href: '/lesson/2', title: 'Урок 2' })
+const attrName = ref('title')
+const attrValue = ref('Динамический аргумент')
+</script>
+
+<template>
+  <img :src="imageUrl" alt="Логотип Vue" />
+
+  <button :disabled="isDisabled" :class="{ active: isActive }">
+    Отправить
+  </button>
+
+  <a :href="link.href" :title="link.title">Урок 2</a>
+
+  <div v-bind="{ id: 'panel', role: 'note' }"></div>
+
+  <input :[attrName]="attrValue" />
+</template>`,
+          caption: 'v-bind без аргумента передаёт объект целиком: все его ключи станут атрибутами. Квадратные скобки делают аргумент динамическим.',
+        },
+        {
+          type: 'table',
+          title: 'Что Vue делает со значением атрибута',
+          head: ['Атрибут', 'false, null или undefined', 'true'],
+          rows: [
+            ['Boolean-атрибут: disabled, checked, required', 'Атрибут удаляется из DOM', 'Атрибут появляется без значения'],
+            ['Обычный атрибут: title, data-id', 'null и undefined удаляют, false останется строкой "false"', 'Ставится строкой "true" или самим значением'],
+            ['class', 'Пустой объект или массив ничего не добавляет', 'Добавляет перечисленные классы'],
+            ['style', 'Пустой объект ничего не меняет', 'Применяет перечисленные CSS-свойства'],
+          ],
+        },
+        {
+          type: 'text',
+          title: 'class и style: объекты и массивы',
+          body: `У \`class\` и \`style\` расширенный синтаксис:
+- объект: ключ применяется, если значение истинно: \`:class="{ done: isDone, important: isImportant }"\`;
+- массив: смешивай строки, объекты и тернарные операторы: \`:class="['card', isDone ? 'card--done' : 'card--pending']"\`;
+- объект стилей: \`:style="{ color, fontSize: size + 'px' }"\`;
+- массив стилей: несколько объектов применяются по очереди.
+
+Vue объединяет привязанное с обычным атрибутом: \`class="card" :class="{ active }"\` даст оба класса.`,
+        },
+        {
+          type: 'task',
+          title: 'Предскажи результат',
+          variant: 'predict',
+          prompt: 'Что попадёт в DOM для кнопки при isDisabled = false?',
+          code: `<button :disabled="isDisabled">Купить</button>`,
+          language: 'vue',
+          options: [
+            '<button disabled="false">Купить</button>',
+            '<button>Купить</button>',
+            '<button disabled>Купить</button>',
+            'Ошибка компиляции',
+          ],
+          correct: 1,
+          explanation: 'disabled — boolean-атрибут. При false Vue удаляет его целиком, а не пишет disabled="false". При true атрибут появится без значения. Обычные атрибуты ведут себя иначе: false станет строкой "false".',
+        },
+        {
+          type: 'walkthrough',
+          title: 'Разбор шаблона по строкам',
+          language: 'vue',
+          code: `<script setup>
+import { ref } from 'vue'
+
+const user = ref({ name: 'Ада', role: 'admin' })
+const isActive = ref(true)
+const joinYear = 2021
+</script>
+
+<template>
+  <article :class="{ card: true, active: isActive }" :data-role="user.role">
+    <h2>{{ user.name }}</h2>
+    <p :title="'В команде с ' + joinYear">
+      Роль: {{ user.role }}
+    </p>
+    <button :disabled="!isActive" @click="isActive = !isActive">
+      {{ isActive ? 'Отключить' : 'Включить' }}
+    </button>
+  </article>
+</template>`,
+          steps: [
+            {
+              title: 'Состояние компонента',
+              lines: [1, 2, 4, 5, 6],
+              body: '`<script setup>` объявляет данные. `user` и `isActive` — ref, `joinYear` — обычное число. Шаблон увидит все три имени.',
+            },
+            {
+              title: 'Объект классов и привязка данных',
+              lines: [10],
+              body: '`:class="{ card: true, active: isActive }"` включает card всегда, а active — только при истинном isActive. `:data-role="user.role"` читает вложенное поле ref-объекта: в шаблоне ref развёрнут, поэтому не нужно писать user.value.role.',
+            },
+            {
+              title: 'Простая интерполяция',
+              lines: [11],
+              body: '`{{ user.name }}` вставляет имя в h2. Vue отслеживает именно это чтение и обновит текстовый узел, если имя изменится.',
+            },
+            {
+              title: 'Выражение в атрибуте',
+              lines: [12, 13, 14],
+              body: 'Значение `:title` — выражение: строка складывается с числом. Внутри p снова интерполяция роли. Обрати внимание: кавычки снаружи атрибута двойные, а строки внутри выражения одинарные.',
+            },
+            {
+              title: 'Boolean-атрибут, событие и тернарник',
+              lines: [15, 16, 17],
+              body: '`:disabled="!isActive"` — boolean-привязка: при isActive = true атрибута disabled нет. `@click` это сокращение `v-on:click`, и его значение трактуется как инструкция, поэтому `isActive = !isActive` допустимо здесь, но не в интерполяции. Текст кнопки меняется тернарным выражением.',
+            },
+          ],
+        },
+        {
+          type: 'warning',
+          title: 'Динамические аргументы и сложная логика',
+          body: `Динамический аргумент \`:[attrName]="value"\` удобен, но ограничен: выражение не должно содержать пробелов и кавычек, браузер приводит имена к нижнему регистру, а читаемость падает. Применяй редко: для набора известных атрибутов лучше объект \`v-bind\`.
+
+Сложная логика в шаблоне — антипаттерн: \`{{ items.filter(i => i.active && i.price > 100).map(i => i.title).join(', ') }}\` невозможно нормально протестировать, оно пересчитывается на каждом рендере и прячет бизнес-правила в разметке. Вынеси в \`computed\` или метод с понятным именем: \`{{ activeExpensiveTitles }}\`.`,
+        },
+        {
+          type: 'playground',
+          title: 'Песочница: интерполяция и привязки',
+          language: 'vue',
+          html: '<div id="app"></div>',
+          css: `body { font-family: system-ui, sans-serif; padding: 16px; }
+.online { color: #047857; }
+.offline { color: #b91c1c; }`,
+          js: `const { createApp, ref } = Vue
+
+createApp({
+  setup() {
+    const likes = ref(0)
+    const isOnline = ref(true)
+    const color = ref('#0f766e')
+
+    return { likes, isOnline, color }
+  },
+  template: \`
+    <h2 :style="{ color }">Директивы в действии</h2>
+    <p :class="isOnline ? 'online' : 'offline'">
+      Статус: {{ isOnline ? 'онлайн' : 'офлайн' }}
+    </p>
+    <button @click="likes++">Лайков: {{ likes }}</button>
+    <button @click="isOnline = !isOnline">Переключить статус</button>
+    <button @click="color = color === '#0f766e' ? '#b45309' : '#0f766e'">Сменить цвет</button>
+  \`,
+}).mount('#app')`,
+          note: 'Меняй значения в setup или в обработчиках: текст, класс и стиль обновятся сами. Попробуй добавить :class массивом или :style объектом.',
+        },
+        {
+          type: 'tip',
+          title: 'Что запомнить',
+          body: `- \`{{ }}\` работает только в тексте, для атрибутов нужен \`v-bind\`.
+- \`:\` — сокращение \`v-bind:\`, значение всегда выражение, а не строка.
+- Boolean-атрибуты при false удаляются, обычные получают строку.
+- \`class\` и \`style\` принимают объекты и массивы.
+- Динамические аргументы \`:[name]\` мощны, но применяй их точечно.
+- Сложную логику выноси в \`computed\` и методы: шаблон описывает вид, а не вычисления.`,
+        },
+      ],
+      quiz: [
+        {
+          id: 'vue-directives-binding-q1',
+          question: 'Как привязать атрибут href к переменной url?',
+          options: ['href="{{ url }}"', ':href="url"', 'v-if="url"', '@href="url"'],
+          correct: 1,
+          explanation: 'v-bind (сокращённо :) вычисляет выражение и записывает результат в атрибут. Интерполяция внутри атрибута не работает, v-if управляет показом, а @href слушает событие href.',
+        },
+        {
+          id: 'vue-directives-binding-q2',
+          question: 'Что Vue сделает с :disabled="false" у кнопки?',
+          options: [
+            'Поставит атрибут со значением "false"',
+            'Удалит атрибут disabled',
+            'Выбросит ошибку',
+            'Превратит кнопку в ссылку',
+          ],
+          correct: 1,
+          explanation: 'disabled — boolean-атрибут: для него false означает отсутствие атрибута. Для обычных атрибутов false отрисуется строкой "false".',
+        },
+        {
+          id: 'vue-directives-binding-q3',
+          question: 'Почему сложную логику не пишут прямо в шаблоне?',
+          options: [
+            'Её нельзя протестировать и переиспользовать, она пересчитывается на каждом рендере и прячет правила в разметке',
+            'Шаблон поддерживает только одну операцию',
+            'Vue удалит такой код при сборке',
+            'Это всегда синтаксическая ошибка',
+          ],
+          correct: 0,
+          explanation: 'Шаблон должен описывать вид. Вычисления выносят в computed или методы: у них есть имя, их можно тестировать и кешировать.',
+        },
+      ],
+      skills: ['vue-template-directives-skill'],
+      prerequisites: ['vue-intro'],
+      xp: 60,
+    },
+    {
+      id: 'vue-conditionals-lists',
+      moduleId: 'vue-mod-reactivity',
+      territoryId: 'vue',
+      title: 'v-if, v-show и v-for',
+      summary:
+        'Условный рендер, разница между v-if и v-show, циклы по массивам, объектам и числам, :key и фильтрация списков через computed.',
+      duration: 26,
+      goals: [
+        'Строить цепочки v-if / v-else-if / v-else',
+        'Выбирать между v-if и v-show',
+        'Перебирать массивы, объекты и числа через v-for',
+        'Понимать роль :key и не использовать индекс бездумно',
+        'Фильтровать список computed-ом, а не смешивать v-if с v-for',
+      ],
+      sections: [
+        {
+          type: 'text',
+          title: 'Условия в шаблоне',
+          body: `\`v-if\` рендерит элемент только при истинном выражении. Парные директивы \`v-else-if\` и \`v-else\` должны идти сразу за элементом с \`v-if\`, без других узлов между ними:
+- \`v-if="status === 'loading'"\`;
+- \`v-else-if="status === 'error'"\`;
+- \`v-else\`.
+
+Условие может быть любым выражением: сравнение, проверка длины, вызов метода. Элемент с ложным \`v-if\` не просто прячется: он не создаётся вовсе, вместе с дочерними компонентами и их состоянием.`,
+          beginnerBody: `\`v-if\` отвечает на вопрос «показывать ли этот элемент». Значение в кавычках вычисляется как JavaScript, и если оно истинно, элемент появляется в DOM.
+
+\`v-if="isVisible"\` покажет блок при \`isVisible === true\` и уберёт при \`false\`.
+
+\`v-else\` даёт запасной вариант: он должен стоять на следующем элементе сразу после \`v-if\`, иначе Vue не поймёт, к какому условию он относится.`,
+        },
+        {
+          type: 'code',
+          title: 'Цепочка условий',
+          language: 'vue',
+          code: `<script setup>
+import { ref } from 'vue'
+
+const status = ref('loading')
+</script>
+
+<template>
+  <p v-if="status === 'loading'">Загрузка...</p>
+  <p v-else-if="status === 'error'">Ошибка сервера</p>
+  <p v-else-if="status === 'empty'">Данных нет</p>
+  <p v-else>Готово: {{ status }}</p>
+</template>`,
+          caption: 'Ветки проверяются сверху вниз: сработает первая подходящая. Порядок имеет значение.',
+        },
+        {
+          type: 'text',
+          title: 'v-show: спрятать, а не убрать',
+          body: `\`v-show\` всегда рендерит элемент, но переключает CSS \`display: none\`. Это дешевле при частом переключении, потому что не нужно создавать и уничтожать DOM.
+
+Разница:
+- \`v-if\` ленивый: при ложном условии элемента нет в DOM, компонент не создаётся;
+- \`v-show\` элемент в DOM есть всегда, но может быть невидим.
+
+Если внутри блока тяжёлый компонент с запросами, \`v-if\` сэкономит ресурсы, пока блок скрыт. Если блок дёргается туда-сюда по клику, \`v-show\` работает быстрее.`,
+          beginnerBody: `Есть два способа «спрятать» блок.
+
+\`v-if\` убирает элемент со страницы совсем: как будто вырезал кусок бумаги ножницами.
+
+\`v-show\` оставляет элемент на странице, но делает его невидимым через CSS: как будто накрыл кусок бумаги непрозрачным листом.
+
+Что выбрать: если блок редко показывается и внутри тяжёлые вещи — \`v-if\`. Если блок часто переключается по кнопке — \`v-show\`.`,
+        },
+        {
+          type: 'compare',
+          title: 'v-if или v-show',
+          left: {
+            title: 'v-if',
+            body: 'Создаёт и уничтожает элемент. Ленивый старт и освобождение ресурсов, но дороже при частом переключении. Нельзя использовать вместе с v-for на одном элементе.',
+            code: `<p v-if="isOpen">Модалка</p>`,
+          },
+          right: {
+            title: 'v-show',
+            body: 'Элемент всегда в DOM, переключается display: none. Быстро, но инициализация и запросы выполнятся даже скрытыми. Не работает с <template> и v-else.',
+            code: `<p v-show="isOpen">Модалка</p>`,
+          },
+        },
+        {
+          type: 'code',
+          title: 'v-for: массив, объект, число',
+          language: 'vue',
+          code: `<script setup>
+import { ref } from 'vue'
+
+const fruits = ref(['яблоко', 'груша', 'слива'])
+const user = ref({ name: 'Ада', role: 'admin' })
+</script>
+
+<template>
+  <ul>
+    <li v-for="(fruit, index) in fruits" :key="fruit">
+      {{ index + 1 }}. {{ fruit }}
+    </li>
+  </ul>
+
+  <ul>
+    <li v-for="(value, key, index) in user" :key="key">
+      {{ index }}: {{ key }} = {{ value }}
+    </li>
+  </ul>
+
+  <span v-for="n in 3" :key="n">{{ n }} </span>
+</template>`,
+          caption: 'Массив отдаёт (элемент, индекс), объект — (значение, ключ, индекс), число — последовательность от 1 до n.',
+        },
+        {
+          type: 'text',
+          title: ':key: паспорт элемента',
+          body: `\`v-for\` без \`:key\` заставляет Vue обновлять элементы «на месте»: он сравнивает позиции, а не сущности. Когда список сортируют, вставляют или удаляют, состояние может переехать в чужой элемент: введённый текст окажется не в той строке, чекбокс отметит не тот пункт.
+
+\`:key\` даёт каждому элементу стабильный идентификатор, и Vue переставляет готовые узлы, а не перезаписывает их. Ключ должен быть уникален среди соседей и связан с сущностью, а не с позицией.
+
+- Хорошо: \`:key="item.id"\`, \`:key="item.email"\`.
+- Плохо: \`:key="index"\` при вставке, удалении или сортировке; \`:key="Math.random()"\` пересоздаёт всё на каждом рендере.
+
+Вложенным спискам ключи нужны на каждом уровне. Уникальность требуется внутри одного родителя, а не глобально.`,
+        },
+        {
+          type: 'walkthrough',
+          title: 'Разбор списка с фильтром',
+          language: 'vue',
+          code: `<script setup>
+import { computed, ref } from 'vue'
+
+const tasks = ref([
+  { id: 1, title: 'Директивы', done: true },
+  { id: 2, title: 'Списки', done: false },
+  { id: 3, title: 'Формы', done: false },
+])
+
+const pending = computed(() => tasks.value.filter((task) => !task.done))
+</script>
+
+<template>
+  <p v-if="pending.length === 0">Всё готово</p>
+  <ul v-else>
+    <li v-for="(task, index) in pending" :key="task.id">
+      {{ index + 1 }}. {{ task.title }}
+    </li>
+  </ul>
+</template>`,
+          steps: [
+            {
+              title: 'Исходные данные',
+              lines: [1, 2, 4, 5, 6, 7, 8],
+              body: 'Импортируем computed и ref, создаём массив задач. У каждой есть стабильный id и флаг done: id понадобится как ключ, done — как условие фильтра.',
+            },
+            {
+              title: 'Производный список',
+              lines: [10],
+              body: '`pending` не хранит данные, а вычисляет их из tasks. filter возвращает новый массив только с невыполненными. computed кеширует результат до изменения tasks.',
+            },
+            {
+              title: 'Условие',
+              lines: [14],
+              body: '`v-if="pending.length === 0"` показывает заголовок, только когда список пуст. Условие читает computed, поэтому обновится само.',
+            },
+            {
+              title: 'Альтернатива',
+              lines: [15],
+              body: '`v-else` связан с ближайшим v-if и не имеет своего выражения. Между ними не должно быть других элементов.',
+            },
+            {
+              title: 'Цикл и ключ',
+              lines: [16, 17, 18],
+              body: '`v-for` перебирает pending, отдавая задачу и индекс. `:key="task.id"` держит элементы привязанными к сущностям, а `index + 1` нумерует отфильтрованный список заново. Индекс здесь только для отображения, а не для ключа.',
+            },
+          ],
+        },
+        {
+          type: 'task',
+          title: 'Найди ошибку в списке',
+          variant: 'find-bug',
+          prompt: 'Почему список падает с ошибкой при рендере? Отметь строку с настоящей причиной.',
+          code: `<script setup>
+import { ref } from 'vue'
+const items = ref(['Vue', 'React'])
+</script>
+
+<template>
+  <ul>
+    <li v-for="item in items" v-if="item !== 'React'" :key="item">
+      {{ item }}
+    </li>
+  </ul>
+</template>`,
+          language: 'vue',
+          buggyLine: 8,
+          explanation: 'В Vue 3 v-if выполняется раньше v-for, поэтому в условии item ещё не существует. Кроме того, :key="item" тоже ссылается на недоступную переменную. Отфильтруй массив в computed или оберни цикл в <template v-for> с внутренним v-if.',
+        },
+        {
+          type: 'warning',
+          title: 'Антипаттерн: v-if и v-for на одном элементе',
+          body: `В Vue 3 \`v-if\` имеет **более высокий приоритет**, чем \`v-for\`. В \`<li v-for="item in items" v-if="item.done">\` условие вычисляется раньше цикла, и переменной \`item\` ещё не существует: получишь ошибку или неожиданное поведение.
+
+Правильные варианты:
+- отфильтровать данные в \`computed\` и выводить готовый список;
+- если фильтр зависит от элемента, поставить \`v-if\` на вложенный элемент или обернуть цикл в \`<template v-for>\` с внутренним \`v-if\`.`,
+        },
+        {
+          type: 'playground',
+          title: 'Песочница: список задач',
+          language: 'vue',
+          html: '<div id="app"></div>',
+          css: `body { font-family: system-ui, sans-serif; padding: 16px; }
+.done { text-decoration: line-through; color: #64748b; }
+li { margin: 6px 0; }`,
+          js: `const { createApp, ref, computed } = Vue
+
+createApp({
+  setup() {
+    const query = ref('')
+    const tasks = ref([
+      { id: 1, title: 'Изучить директивы', done: true },
+      { id: 2, title: 'Условия и списки', done: false },
+      { id: 3, title: 'Формы', done: false },
+    ])
+
+    const filtered = computed(() =>
+      tasks.value.filter((task) =>
+        task.title.toLowerCase().includes(query.value.toLowerCase())
+      )
+    )
+    const remaining = computed(() => tasks.value.filter((task) => !task.done).length)
+
+    function toggle(task) {
+      task.done = !task.done
+    }
+
+    return { query, filtered, remaining, toggle }
+  },
+  template: \`
+    <input :value="query" @input="query = $event.target.value" placeholder="Поиск" />
+    <ul>
+      <li v-for="task in filtered" :key="task.id" :class="{ done: task.done }">
+        <button @click="toggle(task)">{{ task.done ? '✓' : '○' }}</button>
+        {{ task.title }}
+      </li>
+    </ul>
+    <p v-if="filtered.length === 0">Ничего не найдено</p>
+    <p v-else>Осталось: {{ remaining }}</p>
+  \`,
+}).mount('#app')`,
+          note: 'Начни печатать в поле поиска: список фильтруется через computed, а не v-if и v-for на одном li. Нажми на кружок, чтобы переключить задачу: счётчик обновится сам.',
+        },
+        {
+          type: 'exercise',
+          taskId: 'vue-ex-todo-filter',
+        },
+        {
+          type: 'tip',
+          title: 'Что запомнить',
+          body: `- \`v-if\` создаёт и удаляет элемент, \`v-show\` переключает \`display: none\`.
+- \`v-for\` перебирает массивы, объекты и числа; индекс и ключ приходят параметрами.
+- \`:key\` должен быть стабильным id сущности, а не индексом.
+- Фильтруй данные в \`computed\` до \`v-for\`: шаблон останется чистым.
+- Не вешай \`v-if\` и \`v-for\` на один элемент: в Vue 3 \`v-if\` вычисляется раньше.`,
+        },
+      ],
+      quiz: [
+        {
+          id: 'vue-conditionals-lists-q1',
+          question: 'Чем v-show отличается от v-if?',
+          options: [
+            'v-show оставляет элемент в DOM и переключает display: none, v-if создаёт и удаляет элемент',
+            'v-show работает только со списками',
+            'v-if быстрее при частом переключении',
+            'Ничем, это синонимы',
+          ],
+          correct: 0,
+          explanation: 'v-show всегда рендерит элемент и меняет CSS, поэтому дешевле при частом переключении. v-if ленивый: при ложном условии элемента и компонента нет вовсе.',
+        },
+        {
+          id: 'vue-conditionals-lists-q2',
+          question: 'Зачем нужен :key в v-for?',
+          options: [
+            'Чтобы Vue сопоставлял элементы со сущностями и правильно переставлял их при изменениях списка',
+            'Чтобы список сортировался автоматически',
+            'Чтобы отключить реактивность',
+            'Чтобы v-for работал только с массивами',
+          ],
+          correct: 0,
+          explanation: 'Стабильный ключ позволяет Vue переиспользовать и перемещать правильные узлы. Индекс как ключ путает элементы при вставке, удалении и сортировке.',
+        },
+        {
+          id: 'vue-conditionals-lists-q3',
+          question: 'Почему v-if и v-for не вешают на один элемент?',
+          options: [
+            'В Vue 3 v-if вычисляется раньше v-for, и переменная цикла ещё не определена',
+            'Vue запрещает два атрибута на одном теге',
+            'v-for перестаёт быть реактивным',
+            'Браузер не распознаёт такую разметку',
+          ],
+          correct: 0,
+          explanation: 'Приоритет v-if выше, поэтому условие не может обращаться к item. Фильтруй список в computed или используй template v-for с внутренним v-if.',
+        },
+      ],
+      skills: ['vue-lists-conditionals-skill'],
+      prerequisites: ['vue-directives-binding'],
+      xp: 60,
+    },
+    {
       id: 'vue-components-basics',
       moduleId: 'vue-mod-components',
       territoryId: 'vue',
@@ -1485,6 +2079,379 @@ provide('theme', theme)
       skills: ['vue-slots-skill', 'vue-provide-inject-skill', 'vue-composables-skill'],
       prerequisites: ['vue-components-basics'],
       xp: 70,
+    },
+    {
+      id: 'vue-forms-model',
+      moduleId: 'vue-mod-components',
+      territoryId: 'vue',
+      title: 'v-model и формы',
+      summary:
+        'Двусторонняя привязка всех контролов, модификаторы .number/.trim/.lazy, валидация формы через computed и отправка через @submit.prevent.',
+      duration: 26,
+      goals: [
+        'Связывать поля формы с состоянием через v-model',
+        'Работать с checkbox, radio и select',
+        'Применять модификаторы .number, .trim и .lazy',
+        'Строить валидацию на computed и показывать ошибки',
+        'Отправлять форму через @submit.prevent без перезагрузки',
+      ],
+      sections: [
+        {
+          type: 'text',
+          title: 'Двусторонняя привязка',
+          body: `Обычная привязка \`:value="email"\` передаёт значение в поле, но не забирает изменения обратно: пользователь печатает, а \`email\` остаётся прежним, пока не написать обработчик \`@input\`.
+
+\`v-model\` объединяет оба направления: значение попадает в поле и обновляется при вводе. Это сахар над \`:value\` плюс обработчик события, подобранный под тип контрола:
+- \`input\`, \`textarea\` → событие \`input\`;
+- \`checkbox\`, \`radio\` → \`change\`;
+- \`select\` → \`change\`.
+
+\`v-model\` игнорирует начальные \`value\`, \`checked\` и \`selected\` у элемента: источником истины становится состояние компонента.`,
+          beginnerBody: `Представь поле ввода и переменную. Без \`v-model\` они живут отдельно: что-то напечатали, а переменная об этом не знает.
+
+\`v-model\` соединяет их мостом в обе стороны: переменная показывает значение в поле, а ввод обновляет переменную.
+
+\`<input v-model="name" />\` означает: \`name\` всегда равна тому, что сейчас в поле. Не нужно вручную ловить каждую букву.`,
+        },
+        {
+          type: 'code',
+          title: 'Текст: input и textarea',
+          language: 'vue',
+          code: `<script setup>
+import { ref } from 'vue'
+
+const name = ref('Ада')
+const comment = ref('')
+</script>
+
+<template>
+  <input v-model="name" placeholder="Имя" />
+  <p>Привет, {{ name }}!</p>
+
+  <textarea v-model="comment" rows="3"></textarea>
+  <p>Символов: {{ comment.length }}</p>
+</template>`,
+          caption: 'Для textarea v-model ставится на сам тег, а не на содержимое между тегами.',
+        },
+        {
+          type: 'text',
+          title: 'Чекбоксы, радио и select',
+          body: `Что лежит в переменной, зависит от контрола:
+- один чекбокс: \`v-model="agree"\` даёт boolean;
+- несколько чекбоксов с одним массивом: \`v-model="selected"\` при \`value="vue"\` складывает значения выбранных в массив;
+- радио: \`v-model="role"\` с \`value="admin"\` хранит выбранное значение строкой;
+- select: \`v-model="city"\`; для \`multiple\` нужен массив.
+
+У чекбоксов и радио значение задаёт \`value\` (у одиночного чекбокса можно переопределить через \`true-value\` и \`false-value\`). Если у чекбоксов массива нет \`value\`, все пункты получат \`undefined\` и будут вести себя одинаково.`,
+          beginnerBody: `Тип контрола меняет то, что лежит в переменной:
+- чекбокс «согласен» → \`true\` или \`false\`;
+- группа чекбоксов → массив выбранных значений;
+- радио-кнопки → одно выбранное значение;
+- выпадающий список → выбранное значение.
+
+\`v-model\` сам подстраивается под контрол, но \`value\` у вариантов должен быть осмысленным: именно он попадёт в массив или строку.`,
+        },
+        {
+          type: 'code',
+          title: 'Все виды контролов',
+          language: 'vue',
+          code: `<script setup>
+import { ref } from 'vue'
+
+const agree = ref(false)
+const skills = ref(['vue'])
+const role = ref('student')
+const city = ref('moscow')
+</script>
+
+<template>
+  <label><input type="checkbox" v-model="agree" /> Согласен</label>
+
+  <label><input type="checkbox" value="vue" v-model="skills" /> Vue</label>
+  <label><input type="checkbox" value="router" v-model="skills" /> Router</label>
+  <p>Выбрано: {{ skills.join(', ') }}</p>
+
+  <label><input type="radio" value="admin" v-model="role" /> Админ</label>
+  <label><input type="radio" value="student" v-model="role" /> Студент</label>
+
+  <select v-model="city">
+    <option value="moscow">Москва</option>
+    <option value="spb">Петербург</option>
+  </select>
+</template>`,
+          caption: 'Массив skills хранит value отмеченных чекбоксов, role и city — строки выбранных вариантов.',
+        },
+        {
+          type: 'table',
+          title: 'Модификаторы v-model',
+          head: ['Модификатор', 'Что делает', 'Когда нужен'],
+          rows: [
+            ['.trim', 'Убирает пробелы по краям', 'Имена, email, поиск'],
+            ['.number', 'Пытается привести значение к числу', 'Числовые поля; невалидная строка останется строкой'],
+            ['.lazy', 'Слушает change вместо input: обновление по blur или Enter', 'Тяжёлая валидация на каждую букву не нужна'],
+          ],
+        },
+        {
+          type: 'text',
+          title: 'v-model, computed и watch вместе',
+          body: `\`v-model="form.email"\` эквивалентен \`:value="form.email"\` плюс \`@input="form.email = $event.target.value"\`. Поэтому v-model можно ставить и на computed с getter и setter: getter отдаёт нормализованное значение, setter решает, что записать.
+
+Валидацию формы обычно строят на \`computed\`: он чистый, пересчитывается только при изменении полей и не выполняет побочных эффектов. \`watch\` нужен для того, что происходит **после** изменения: сброс серверной ошибки, автосохранение черновика, подгрузка подсказок. Не путай роли: computed отвечает «какое сейчас состояние», watch делает действие.
+
+Отправку формы вешают на \`@submit.prevent\`: форма не перезагружает страницу, а обработчик получает уже актуальные значения.`,
+        },
+        {
+          type: 'code',
+          title: 'Валидация формы',
+          language: 'vue',
+          code: `<script setup>
+import { computed, reactive, ref } from 'vue'
+
+const form = reactive({ name: '', email: '', password: '', agree: false })
+
+const errors = computed(() => ({
+  name: form.name.trim() ? '' : 'Введите имя',
+  email: form.email.includes('@') ? '' : 'Некорректный email',
+  password: form.password.length >= 8 ? '' : 'Минимум 8 символов',
+  agree: form.agree ? '' : 'Подтвердите согласие',
+}))
+
+const isValid = computed(() => Object.values(errors.value).every((error) => !error))
+
+const submitted = ref(false)
+
+function submit() {
+  if (!isValid.value) return
+  submitted.value = true
+}
+</script>
+
+<template>
+  <form @submit.prevent="submit">
+    <input v-model.trim="form.name" placeholder="Имя" />
+    <p v-if="errors.name">{{ errors.name }}</p>
+
+    <input v-model.trim="form.email" type="email" placeholder="Email" />
+    <p v-if="errors.email">{{ errors.email }}</p>
+
+    <input v-model="form.password" type="password" placeholder="Пароль" />
+    <p v-if="errors.password">{{ errors.password }}</p>
+
+    <label><input type="checkbox" v-model="form.agree" /> Согласен</label>
+    <p v-if="errors.agree">{{ errors.agree }}</p>
+
+    <button :disabled="!isValid">Отправить</button>
+  </form>
+
+  <p v-if="submitted">Форма отправлена: {{ form.email }}</p>
+</template>`,
+          caption: 'errors - единственный источник сообщений, isValid выводится из него, а submit проверяет isValid перед действием.',
+        },
+        {
+          type: 'walkthrough',
+          title: 'Разбор формы входа',
+          language: 'vue',
+          code: `<script setup>
+import { computed, reactive, ref } from 'vue'
+
+const form = reactive({ email: '', password: '' })
+const touched = ref(false)
+
+const errors = computed(() => ({
+  email: form.email.includes('@') ? '' : 'Нужен email',
+  password: form.password.length >= 8 ? '' : 'Минимум 8 символов',
+}))
+
+const isValid = computed(() => !errors.value.email && !errors.value.password)
+
+function submit() {
+  touched.value = true
+  if (!isValid.value) return
+  console.log('Отправлено', form.email)
+}
+</script>
+
+<template>
+  <form @submit.prevent="submit">
+    <input v-model.trim="form.email" placeholder="Email" />
+    <input v-model="form.password" type="password" placeholder="Пароль" />
+    <p v-if="touched && errors.email" class="error">{{ errors.email }}</p>
+    <button :disabled="!isValid">Войти</button>
+  </form>
+</template>`,
+          steps: [
+            {
+              title: 'Состояние формы',
+              lines: [1, 2, 4, 5],
+              body: 'form — reactive-объект с полями, touched — ref-флаг «пользователь уже пытался отправить». Флаг отдельный от данных: он управляет показом ошибок, а не валидностью.',
+            },
+            {
+              title: 'Вычисленные ошибки',
+              lines: [7, 8, 9, 10],
+              body: 'computed возвращает объект сообщений. Пустая строка означает «поле в порядке». Как только изменится form.email или form.password, errors пересчитается при следующем чтении.',
+            },
+            {
+              title: 'Итоговая валидность',
+              lines: [12],
+              body: 'isValid не дублирует правила, а выводится из errors: одно место истины. При добавлении нового поля достаточно расширить errors.',
+            },
+            {
+              title: 'Отправка',
+              lines: [14, 15, 16, 17, 18],
+              body: 'submit сначала помечает попытку (touched), затем страхуется проверкой isValid. Ранний return не даёт отправить невалидные данные, даже если кнопку активировали в обход disabled.',
+            },
+            {
+              title: 'Событие формы',
+              lines: [22],
+              body: '`@submit.prevent` отменяет стандартную отправку и перезагрузку страницы, затем вызывает submit. Без .prevent браузер ушёл бы по action формы.',
+            },
+            {
+              title: 'Поля и модификаторы',
+              lines: [23, 24],
+              body: '`v-model.trim` обрезает пробелы у email, v-model у пароля сохраняет всё как есть. Оба поля пишут в reactive-объект, поэтому computed видит изменения.',
+            },
+            {
+              title: 'Обратная связь',
+              lines: [25, 26],
+              body: 'Ошибка показывается только после попытки отправки: touched && errors.email. Кнопка disabled, пока форма невалидна, но submit всё равно проверяет isValid.',
+            },
+          ],
+        },
+        {
+          type: 'task',
+          title: 'Сопоставь контрол и значение',
+          variant: 'match',
+          prompt: 'Что окажется в переменной, связанной через v-model?',
+          pairs: [
+            { left: 'Один чекбокс', right: 'Boolean: true или false' },
+            { left: 'Группа чекбоксов с одним массивом', right: 'Массив value выбранных пунктов' },
+            { left: 'Радио-кнопки с общим v-model', right: 'Value выбранного варианта' },
+            { left: 'select без multiple', right: 'Value выбранной опции' },
+            { left: 'v-model.trim', right: 'Строка без пробелов по краям' },
+            { left: 'v-model.number', right: 'Число или исходная строка, если привести не удалось' },
+          ],
+          explanation: 'v-model подстраивается под тип контрола: boolean, массив, строка. Модификаторы лишь преобразуют значение, а не меняют тип контрола.',
+        },
+        {
+          type: 'warning',
+          title: 'Частые ошибки',
+          body: `- \`v-model\` на prop: prop только для чтения. Для двустороннего компонента объяви \`defineModel()\` или \`update:modelValue\`.
+- Забыли \`value\` у чекбоксов массива: все пункты получат \`undefined\` и будут вести себя одинаково.
+- Ждут, что \`.number\` запретит вводить буквы: модификатор лишь пытается привести значение, невалидная строка останется строкой.
+- Валидируют только на сервере и молчат на клиенте: пользователь не понимает, что не так.
+- Показывают ошибки сразу при открытии пустой формы: лучше после попытки отправки или потери фокуса.
+- Меняют состояние прямо в интерполяции: \`{{ count++ }}\` превращает шаблон в непредсказуемый код.`,
+        },
+        {
+          type: 'playground',
+          title: 'Песочница: форма профиля',
+          language: 'vue',
+          html: '<div id="app"></div>',
+          css: `body { font-family: system-ui, sans-serif; padding: 16px; }
+.field { margin-bottom: 10px; display: grid; gap: 4px; max-width: 280px; }
+.error { color: #b91c1c; font-size: 13px; }
+.ok { color: #047857; }`,
+          js: `const { createApp, reactive, computed } = Vue
+
+createApp({
+  setup() {
+    const form = reactive({ name: '', email: '', plan: 'free', agree: false })
+
+    const errors = computed(() => ({
+      name: form.name.trim() ? '' : 'Введите имя',
+      email: form.email.includes('@') ? '' : 'Некорректный email',
+      agree: form.agree ? '' : 'Нужно согласие',
+    }))
+
+    const isValid = computed(() =>
+      Object.values(errors.value).every((error) => !error)
+    )
+
+    return { form, errors, isValid }
+  },
+  template: \`
+    <div class="field">
+      <label>Имя <input v-model.trim="form.name" /></label>
+      <span class="error" v-if="errors.name">{{ errors.name }}</span>
+    </div>
+    <div class="field">
+      <label>Email <input v-model.trim="form.email" /></label>
+      <span class="error" v-if="errors.email">{{ errors.email }}</span>
+    </div>
+    <div class="field">
+      <label>
+        Тариф
+        <select v-model="form.plan">
+          <option value="free">Бесплатный</option>
+          <option value="pro">Pro</option>
+        </select>
+      </label>
+    </div>
+    <div class="field">
+      <label><input type="checkbox" v-model="form.agree" /> Согласен с правилами</label>
+      <span class="error" v-if="errors.agree">{{ errors.agree }}</span>
+    </div>
+    <p :class="isValid ? 'ok' : 'error'">
+      {{ isValid ? 'Можно отправлять' : 'Проверь поля' }}
+    </p>
+    <p>Выбран тариф: {{ form.plan }}</p>
+  \`,
+}).mount('#app')`,
+          note: 'Очисти имя или убери собаку из email: сообщения и итоговый статус пересчитаются через computed. Переключи тариф и чекбокс: v-model обновляет reactive-объект, а шаблон показывает его без ручного DOM-кода.',
+        },
+        {
+          type: 'exercise',
+          taskId: 'vue-ex-form-validation',
+        },
+      ],
+      quiz: [
+        {
+          id: 'vue-forms-model-q1',
+          question: 'Чем v-model отличается от :value?',
+          options: [
+            'v-model связывает в обе стороны: показывает значение и записывает ввод обратно',
+            'v-model работает только с checkbox',
+            ':value тоже обновляет состояние при вводе',
+            'Ничем, это синонимы',
+          ],
+          correct: 0,
+          explanation: ':value только передаёт значение в элемент. v-model добавляет обработчик события, поэтому состояние обновляется при вводе.',
+        },
+        {
+          id: 'vue-forms-model-q2',
+          question: 'Какой модификатор обновляет значение по change, а не по input?',
+          options: ['.number', '.trim', '.lazy', '.debounce'],
+          correct: 2,
+          explanation: '.lazy переключает v-model на событие change: значение обновится по потере фокуса или Enter, а не на каждую букву.',
+        },
+        {
+          id: 'vue-forms-model-q3',
+          question: 'Что хранит v-model группы чекбоксов, если он связан с массивом?',
+          options: [
+            'Массив value выбранных пунктов',
+            'Boolean последнего клика',
+            'Строку со всеми значениями через запятую',
+            'Объект с индексами',
+          ],
+          correct: 0,
+          explanation: 'Vue добавляет и удаляет value отмеченных чекбоксов из массива. Именно поэтому у каждого пункта должен быть осмысленный value.',
+        },
+        {
+          id: 'vue-forms-model-q4',
+          question: 'Почему валидацию формы удобно держать в computed?',
+          options: [
+            'Она чистая, зависит от полей и кешируется до их изменения',
+            'computed умеет отправлять запросы',
+            'Только computed видит DOM',
+            'computed работает без реактивности',
+          ],
+          correct: 0,
+          explanation: 'computed пересчитывает сообщения при изменении полей и не выполняет побочных эффектов. Действия после изменения (автосохранение, запросы) - задача watch.',
+        },
+      ],
+      skills: ['vue-forms-model-skill'],
+      prerequisites: ['vue-directives-binding', 'vue-components-basics'],
+      xp: 65,
     },
     {
       id: 'vue-router-pinia',
@@ -5869,6 +6836,30 @@ app.use(router).mount('#app')`,
       dependsOn: ['vue-api-fetching-skill', 'vue-pinia-basics-skill', 'vue-router-guards-skill'],
       relatedLessons: ['vue-api-auth'],
     },
+    {
+      id: 'vue-template-directives-skill',
+      name: 'Директивы шаблона',
+      tech: 'vue',
+      description: 'Интерполяция, выражения, v-bind, привязка атрибутов, class и style.',
+      dependsOn: ['vue-basics-skill'],
+      relatedLessons: ['vue-directives-binding'],
+    },
+    {
+      id: 'vue-lists-conditionals-skill',
+      name: 'Условия и списки',
+      tech: 'vue',
+      description: 'v-if, v-show, v-for, ключи и фильтрация списков через computed.',
+      dependsOn: ['vue-template-directives-skill'],
+      relatedLessons: ['vue-conditionals-lists'],
+    },
+    {
+      id: 'vue-forms-model-skill',
+      name: 'Формы и v-model',
+      tech: 'vue',
+      description: 'Двусторонняя привязка контролов, модификаторы, валидация и отправка формы.',
+      dependsOn: ['vue-template-directives-skill', 'vue-components-skill'],
+      relatedLessons: ['vue-forms-model'],
+    },
   ],
   exercises: [
     {
@@ -6852,6 +7843,328 @@ createApp({
       ],
       xp: 110,
       relatedLessonId: 'vue-api-fetching',
+    },
+    {
+      id: 'vue-ex-todo-filter',
+      title: 'Список задач с фильтром',
+      tech: 'vue',
+      difficulty: 2,
+      summary:
+        'Отрендери задачи через v-for, спрячь выполненные по кнопке и пересчитай счётчики через computed.',
+      brief: `Собери список задач в #app. Стартовый код уже рисует \`ul.task-list\` через \`v-for\` с \`:key\`, но вычисления не доделаны.
+
+Что нужно сделать:
+- \`filtered\` — computed: при \`hideDone === true\` оставь только невыполненные задачи, иначе верни все;
+- \`remaining\` — computed с числом невыполненных задач;
+- \`addTask\` добавляет ровно одну задачу \`{ id: 4, title: 'Проверить v-model', done: false }\`.
+
+Ожидаемая структура до кликов:
+#app
+└── div.todo
+    ├── h2 «Задачи»
+    ├── button.toggle «Скрыть выполненные»
+    ├── button.add «Добавить задачу»
+    ├── ul.task-list
+    │   ├── li.done «Изучить v-for»
+    │   ├── li «Освоить :key»
+    │   └── li «Собрать фильтр»
+    ├── p.remaining «Осталось: 2»
+    └── p.shown «Показано: 3»
+
+После клика по .toggle: в списке две задачи, \`.shown\` содержит «Показано: 2», а \`.remaining\` по-прежнему «Осталось: 2».
+
+После клика по .add: появляется новая задача, \`.remaining\` содержит «Осталось: 3».`,
+      requirements: [
+        'filtered — computed, который учитывает hideDone и не мутирует исходный массив',
+        'remaining считает невыполненные задачи из tasks, а не вписано числом',
+        'addTask добавляет задачу с id 4, заголовком «Проверить v-model» и done: false',
+        'При старте .remaining содержит «Осталось: 2»',
+        'После клика по .toggle .shown содержит «Показано: 2»',
+        'После клика по .add .remaining содержит «Осталось: 3»',
+        'Нет ошибок в консоли',
+      ],
+      skills: ['vue-lists-conditionals-skill', 'vue-computed-skill'],
+      hints: [
+        'Для фильтра подойдёт тернарный оператор: hideDone ? tasks.value.filter((task) => !task.done) : tasks.value.',
+        'remaining выводится из tasks: tasks.value.filter((task) => !task.done).length. Не считай его из filtered: при скрытии выполненных результат должен остаться прежним.',
+        'addTask меняет ref-массив: tasks.value.push({ id: 4, title: "Проверить v-model", done: false }).',
+        'Шаблон уже готов: сосредоточься на трёх TODO в setup. После изменений проверь .shown и .remaining при обоих состояниях hideDone.',
+      ],
+      starter: {
+        html: '<div id="app"></div>',
+        css: `body { font-family: system-ui, sans-serif; }
+.todo { padding: 16px; }
+.done { text-decoration: line-through; color: #64748b; }
+button { margin-right: 6px; padding: 6px 10px; cursor: pointer; }`,
+        js: `const { createApp, ref, computed } = Vue
+
+createApp({
+  setup() {
+    const tasks = ref([
+      { id: 1, title: 'Изучить v-for', done: true },
+      { id: 2, title: 'Освоить :key', done: false },
+      { id: 3, title: 'Собрать фильтр', done: false },
+    ])
+    const hideDone = ref(false)
+
+    // TODO: при hideDone оставляй только невыполненные
+    const filtered = computed(() => tasks.value)
+
+    // TODO: посчитай невыполненные
+    const remaining = computed(() => 0)
+
+    function addTask() {
+      // TODO: добавь задачу { id: 4, title: 'Проверить v-model', done: false }
+    }
+
+    return { hideDone, filtered, remaining, addTask }
+  },
+  template: \`
+    <div class="todo">
+      <h2>Задачи</h2>
+      <button class="toggle" @click="hideDone = !hideDone">
+        {{ hideDone ? 'Показать все' : 'Скрыть выполненные' }}
+      </button>
+      <button class="add" @click="addTask">Добавить задачу</button>
+      <ul class="task-list">
+        <li v-for="task in filtered" :key="task.id" :class="{ done: task.done }">
+          {{ task.title }}
+        </li>
+      </ul>
+      <p class="remaining">Осталось: {{ remaining }}</p>
+      <p class="shown">Показано: {{ filtered.length }}</p>
+    </div>
+  \`,
+}).mount('#app')`,
+      },
+      tests: [
+        {
+          id: 't1',
+          description: 'Контейнер приложения отрендерен',
+          check: { type: 'exists', selector: '#app .todo', description: '#app .todo' },
+        },
+        {
+          id: 't2',
+          description: 'Есть список задач',
+          check: { type: 'exists', selector: '#app ul.task-list', description: '#app ul.task-list' },
+        },
+        {
+          id: 't3',
+          description: 'Показаны все три задачи',
+          check: { type: 'count', selector: '#app ul.task-list li', min: 3, description: 'Минимум три li' },
+        },
+        {
+          id: 't4',
+          description: 'Выполненная задача помечена',
+          check: { type: 'exists', selector: '#app li.done', description: '#app li.done' },
+        },
+        {
+          id: 't5',
+          description: 'Счётчик оставшихся задач',
+          check: { type: 'text', selector: '#app .remaining', contains: 'Осталось: 2', description: '.remaining содержит «Осталось: 2»' },
+        },
+        {
+          id: 't6',
+          description: 'Клик по фильтру',
+          check: { type: 'click', selector: '#app button.toggle', description: 'Клик по button.toggle' },
+        },
+        {
+          id: 't7',
+          description: 'Фильтр спрятал выполненную задачу',
+          check: { type: 'text', selector: '#app .shown', contains: 'Показано: 2', description: '.shown содержит «Показано: 2»' },
+        },
+        {
+          id: 't8',
+          description: 'Клик по добавлению задачи',
+          check: { type: 'click', selector: '#app button.add', description: 'Клик по button.add' },
+        },
+        {
+          id: 't9',
+          description: 'Задача добавилась в отфильтрованный список',
+          check: { type: 'count', selector: '#app ul.task-list li', min: 3, description: 'Минимум три li после добавления' },
+        },
+        {
+          id: 't10',
+          description: 'Счётчик пересчитался',
+          check: { type: 'text', selector: '#app .remaining', contains: 'Осталось: 3', description: '.remaining содержит «Осталось: 3»' },
+        },
+        {
+          id: 't11',
+          description: 'Нет ошибок в консоли',
+          check: { type: 'no-console-errors', description: 'Приложение работает без ошибок' },
+        },
+      ],
+      xp: 100,
+      relatedLessonId: 'vue-conditionals-lists',
+    },
+    {
+      id: 'vue-ex-form-validation',
+      title: 'Форма регистрации с валидацией',
+      tech: 'vue',
+      difficulty: 3,
+      summary:
+        'Свяжи поля формы через v-model, посчитай ошибки и не давай отправить невалидные данные.',
+      brief: `Собери форму регистрации в #app. Поля имени, email, пароля и согласия уже связаны с объектом \`form\` через \`v-model\`, а кнопки и сообщения об ошибках есть в шаблоне.
+
+Реализуй логику:
+- \`errors\` — computed с сообщениями (пустая строка, если поле валидно):
+  - name: пустое после trim → «Введите имя»;
+  - email: без символа @ → «Некорректный email»;
+  - password: короче 8 символов → «Минимум 8 символов»;
+  - agree: false → «Подтвердите согласие».
+- \`isValid\` — true, когда все сообщения пустые;
+- \`fillExample\` заполняет форму значениями «Ада», «ada@example.com», «secret123» и ставит согласие;
+- \`submit\` ничего не делает при невалидной форме, а при валидной записывает в \`summary\` строку «Добро пожаловать, Ада!».
+
+Кнопка .submit должна быть disabled, пока \`isValid === false\`.`,
+      requirements: [
+        'errors содержит отдельное сообщение для каждого поля и пустую строку для валидного',
+        'isValid выводится из errors, а не задаётся вручную',
+        'fillExample заполняет все четыре поля корректными значениями',
+        'submit проверяет isValid и записывает приветствие в summary',
+        'Кнопка submit disabled при невалидной форме',
+        'После заполнения и отправки .summary содержит «Добро пожаловать, Ада»',
+        'Нет ошибок в консоли',
+      ],
+      skills: ['vue-forms-model-skill', 'vue-computed-skill'],
+      hints: [
+        'errors — объект в computed: каждое поле проверяй тернарным оператором, например name: form.name.trim() ? "" : "Введите имя".',
+        'isValid: Object.values(errors.value).every((error) => !error). Так новое правило автоматически участвует в проверке.',
+        'fillExample меняет поля reactive-объекта: form.name = "Ада"; form.email = "ada@example.com"; form.password = "secret123"; form.agree = true.',
+        'В submit сначала проверь if (!isValid.value) return, затем собери summary из form.name. Кнопка disabled помогает, но не заменяет проверку.',
+      ],
+      starter: {
+        html: '<div id="app"></div>',
+        css: `body { font-family: system-ui, sans-serif; padding: 16px; }
+.reg-form { display: grid; gap: 8px; max-width: 320px; }
+.reg-form label { display: grid; gap: 4px; }
+.error { color: #b91c1c; font-size: 13px; margin: 0; }
+.actions { display: flex; gap: 8px; }
+.summary { margin-top: 12px; color: #047857; font-weight: 600; }`,
+        js: `const { createApp, reactive, computed, ref } = Vue
+
+createApp({
+  setup() {
+    const form = reactive({
+      name: '',
+      email: '',
+      password: '',
+      agree: false,
+    })
+
+    // TODO: верни сообщения для каждого поля
+    const errors = computed(() => ({
+      name: '',
+      email: '',
+      password: '',
+      agree: '',
+    }))
+
+    // TODO: форма валидна, когда все сообщения пустые
+    const isValid = computed(() => false)
+
+    function fillExample() {
+      // TODO: подставь «Ада», «ada@example.com», «secret123» и согласие
+    }
+
+    const summary = ref('')
+
+    function submit() {
+      // TODO: не отправляй форму с ошибками
+    }
+
+    return { form, errors, isValid, fillExample, submit, summary }
+  },
+  template: \`
+    <form class="reg-form" @submit.prevent="submit">
+      <label>
+        Имя
+        <input v-model.trim="form.name" name="name" />
+      </label>
+      <p class="error error-name" v-if="errors.name">{{ errors.name }}</p>
+
+      <label>
+        Email
+        <input v-model.trim="form.email" name="email" type="email" />
+      </label>
+      <p class="error error-email" v-if="errors.email">{{ errors.email }}</p>
+
+      <label>
+        Пароль
+        <input v-model="form.password" name="password" type="password" />
+      </label>
+      <p class="error error-password" v-if="errors.password">{{ errors.password }}</p>
+
+      <label>
+        <input type="checkbox" v-model="form.agree" name="agree" />
+        Согласен с правилами
+      </label>
+      <p class="error error-agree" v-if="errors.agree">{{ errors.agree }}</p>
+
+      <div class="actions">
+        <button class="fill" type="button" @click="fillExample">Заполнить примером</button>
+        <button class="submit" type="submit" :disabled="!isValid">Зарегистрироваться</button>
+      </div>
+    </form>
+
+    <p class="summary" v-if="summary">{{ summary }}</p>
+  \`,
+}).mount('#app')`,
+      },
+      tests: [
+        {
+          id: 't1',
+          description: 'Форма отрендерена',
+          check: { type: 'exists', selector: 'form.reg-form', description: 'form.reg-form' },
+        },
+        {
+          id: 't2',
+          description: 'В форме четыре поля',
+          check: { type: 'count', selector: 'form.reg-form input', min: 4, description: 'Минимум четыре input' },
+        },
+        {
+          id: 't3',
+          description: 'Ошибка имени показана',
+          check: { type: 'text', selector: '.error-name', contains: 'Введите имя', description: '.error-name содержит «Введите имя»' },
+        },
+        {
+          id: 't4',
+          description: 'Ошибка пароля показана',
+          check: { type: 'text', selector: '.error-password', contains: 'Минимум 8 символов', description: '.error-password содержит «Минимум 8 символов»' },
+        },
+        {
+          id: 't5',
+          description: 'Кнопка отправки заблокирована на пустой форме',
+          check: { type: 'attribute', selector: 'form.reg-form button.submit', name: 'disabled', description: 'button.submit имеет disabled' },
+        },
+        {
+          id: 't6',
+          description: 'Клик по заполнению примером',
+          check: { type: 'click', selector: 'form.reg-form button.fill', description: 'Клик по button.fill' },
+        },
+        {
+          id: 't7',
+          description: 'Клик по отправке',
+          check: { type: 'click', selector: 'form.reg-form button.submit', description: 'Клик по button.submit' },
+        },
+        {
+          id: 't8',
+          description: 'Появилось приветствие',
+          check: { type: 'exists', selector: '#app .summary', description: '#app .summary' },
+        },
+        {
+          id: 't9',
+          description: 'Приветствие содержит имя',
+          check: { type: 'text', selector: '#app .summary', contains: 'Добро пожаловать, Ада', description: '.summary содержит «Добро пожаловать, Ада»' },
+        },
+        {
+          id: 't10',
+          description: 'Нет ошибок в консоли',
+          check: { type: 'no-console-errors', description: 'Приложение работает без ошибок' },
+        },
+      ],
+      xp: 110,
+      relatedLessonId: 'vue-forms-model',
     },
   ],
 }

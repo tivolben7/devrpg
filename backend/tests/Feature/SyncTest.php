@@ -70,12 +70,13 @@ class SyncTest extends TestCase
             ['client_id' => 'note-1', 'type' => 'note.save', 'payload' => ['lessonId' => 'html-document', 'text' => 'Важно: doctype']],
             ['client_id' => 'fav-1', 'type' => 'favorite.toggle', 'payload' => ['lessonId' => 'html-document']],
             ['client_id' => 'pos-1', 'type' => 'lesson.position', 'payload' => ['lessonId' => 'html-document', 'sectionIndex' => 4]],
-            ['client_id' => 'settings-1', 'type' => 'settings.update', 'payload' => ['theme' => 'light', 'lessonFontSize' => 'large']],
+            ['client_id' => 'settings-1', 'type' => 'settings.update', 'payload' => ['theme' => 'light', 'lessonFontSize' => 'large', 'explanationMode' => 'beginner']],
             ['client_id' => 'profile-1', 'type' => 'profile.update', 'payload' => ['displayName' => 'Анна']],
         ]])->assertOk();
 
         $this->assertSame('Важно: doctype', UserNote::where('user_id', $user->id)->value('text'));
         $this->assertSame('light', UserSetting::where('user_id', $user->id)->value('theme'));
+        $this->assertSame('beginner', UserSetting::where('user_id', $user->id)->value('explanation_mode'));
         $this->assertSame('Анна', $user->fresh()->name);
         $snapshot = $this->getJson('/api/progress')->assertOk()->json();
         $this->assertContains('html-document', $snapshot['favorites']);

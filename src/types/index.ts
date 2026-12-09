@@ -26,7 +26,7 @@ export interface LessonSectionBase {
 }
 
 export type LessonSection =
-  | (LessonSectionBase & { type: 'text'; body: string })
+  | (LessonSectionBase & { type: 'text'; body: string; beginnerBody?: string })
   | (LessonSectionBase & { type: 'code'; language: string; code: string; caption?: string; highlight?: number[] })
   | (LessonSectionBase & { type: 'tip' | 'warning' | 'note' | 'mistake'; body: string })
   | (LessonSectionBase & { type: 'table'; head: string[]; rows: string[][] })

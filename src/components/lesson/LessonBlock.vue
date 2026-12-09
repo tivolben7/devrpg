@@ -9,8 +9,10 @@ import CodeWalkthrough from './CodeWalkthrough.vue'
 import LivePlayground from './LivePlayground.vue'
 import TracePlayer from './TracePlayer.vue'
 import InteractiveTask from './InteractiveTask.vue'
+import BeginnerGlossary from './BeginnerGlossary.vue'
+import { findGlossaryTerms } from '@/lib/glossary'
 
-defineProps<{ section: LessonSection }>()
+defineProps<{ section: LessonSection; beginner?: boolean }>()
 
 const CALLOUTS: Record<string, { icon: string; color: string; label: string }> = {
   tip: { icon: 'tip', color: 'var(--accent-3)', label: 'Полезный совет' },
@@ -25,6 +27,13 @@ const CALLOUTS: Record<string, { icon: string; color: string; label: string }> =
     <template v-if="section.type === 'text'">
       <h2 v-if="section.title" class="mb-2 font-display text-xl font-bold text-ink">{{ section.title }}</h2>
       <div class="prose-academy" v-html="renderRichText(section.body)" />
+      <template v-if="beginner">
+        <div v-if="section.beginnerBody" class="mt-3 rounded-2xl border border-accent/25 bg-accent/5 p-4">
+          <p class="mb-1 text-[10px] font-bold uppercase tracking-[0.16em] text-accent">С нуля, ещё подробнее</p>
+          <div class="prose-academy !text-[13px]" v-html="renderRichText(section.beginnerBody)" />
+        </div>
+        <BeginnerGlossary class="mt-3" :entries="findGlossaryTerms(section.body, 5)" />
+      </template>
     </template>
 
     <template v-else-if="section.type === 'code'">
@@ -51,6 +60,7 @@ const CALLOUTS: Record<string, { icon: string; color: string; label: string }> =
         </div>
         <div class="prose-academy !text-[13.5px]" v-html="renderRichText(section.body)" />
       </div>
+      <BeginnerGlossary v-if="$props.beginner" class="mt-2" :entries="findGlossaryTerms(section.body, 3)" />
     </template>
 
     <template v-else-if="section.type === 'table'">

@@ -78,4 +78,39 @@ describe('InteractiveTask', () => {
     await wrapper.findAll('button').find((button) => button.text().includes('Проверить'))!.trigger('click')
     expect(wrapper.text()).toContain('Верно')
   })
+
+  it('не раскрывает правильный вариант до проверки', () => {
+    const wrapper = mount(InteractiveTask, {
+      props: {
+        variant: 'predict',
+        prompt: 'Что выведет код?',
+        options: ['1', '2', '3'],
+        correct: 1,
+        explanation: 'Верный ответ 2.',
+      },
+    })
+    const hasCorrectMark = wrapper
+      .findAll('button')
+      .some((button) => button.classes().some((name) => name.includes('border-ok')))
+    expect(hasCorrectMark).toBe(false)
+    expect(wrapper.text()).not.toContain('Верно')
+    expect(wrapper.text()).not.toContain('Верный ответ 2')
+  })
+
+  it('не помечает ошибочную строку до проверки', () => {
+    const wrapper = mount(InteractiveTask, {
+      props: {
+        variant: 'find-bug',
+        prompt: 'Где ошибка?',
+        code: 'const a = 1\nconst b = a +\nconsole.log(b)',
+        language: 'javascript',
+        buggyLine: 2,
+        explanation: 'Незаконченное выражение.',
+      },
+    })
+    const hasBugMark = wrapper
+      .findAll('button')
+      .some((button) => button.classes().some((name) => name.includes('bg-ok')))
+    expect(hasBugMark).toBe(false)
+  })
 })

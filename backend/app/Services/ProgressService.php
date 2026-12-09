@@ -138,6 +138,7 @@ class ProgressService
                 'sidebarCollapsed' => (bool) $settings->sidebar_collapsed,
                 'lessonFontSize' => $settings->lesson_font_size,
                 'motion' => $settings->motion,
+                'explanationMode' => $settings->explanation_mode,
             ],
             'profile' => [
                 'displayName' => $profile->display_name,

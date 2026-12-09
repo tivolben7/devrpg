@@ -10,6 +10,7 @@ import { css } from '@codemirror/lang-css'
 import { javascript } from '@codemirror/lang-javascript'
 import { json } from '@codemirror/lang-json'
 import { vue } from '@codemirror/lang-vue'
+import { abbreviationTracker, emmetConfig, EmmetKnownSyntax } from '@emmetio/codemirror6-plugin'
 import type { Extension } from '@codemirror/state'
 
 const props = withDefaults(
@@ -26,7 +27,19 @@ const emit = defineEmits<{ 'update:modelValue': [value: string] }>()
 const host = ref<HTMLDivElement | null>(null)
 let view: EditorView | null = null
 const languageCompartment = new Compartment()
+const emmetCompartment = new Compartment()
 const heightCompartment = new Compartment()
+
+/** Emmet работает в HTML и CSS: сокращение раскрывается по Tab. */
+function emmetExtension(language: string): Extension {
+  if (language === 'html' || language === 'tailwind') {
+    return [emmetConfig.of({ syntax: EmmetKnownSyntax.html }), abbreviationTracker()]
+  }
+  if (language === 'css') {
+    return [emmetConfig.of({ syntax: EmmetKnownSyntax.css }), abbreviationTracker()]
+  }
+  return []
+}
 
 function languageExtension(language: string): Extension {
   switch (language) {
@@ -114,6 +127,7 @@ function createView(): void {
       doc: props.modelValue,
       extensions: [
         basicSetup,
+        emmetCompartment.of(emmetExtension(props.language)),
         keymap.of([indentWithTab]),
         oneDark,
         draTheme,
@@ -139,6 +153,7 @@ watch(
   () => props.language,
   (language) => {
     view?.dispatch({ effects: languageCompartment.reconfigure(languageExtension(language)) })
+    view?.dispatch({ effects: emmetCompartment.reconfigure(emmetExtension(language)) })
   },
 )
 
