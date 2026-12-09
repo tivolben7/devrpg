@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\AchievementController;
+use App\Http\Controllers\Api\AdminController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CatalogController;
 use App\Http\Controllers\Api\ExerciseController;
@@ -47,7 +48,13 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/onboarding/complete', [OnboardingController::class, 'complete']);
     Route::get('/achievements', [AchievementController::class, 'index']);
 
-    Route::middleware('can:manage-invitations')->group(function () {
+    Route::middleware('can:access-admin')->group(function () {
+        Route::get('/admin/overview', [AdminController::class, 'overview']);
+        Route::get('/admin/users', [AdminController::class, 'users']);
+        Route::get('/admin/users/{user}', [AdminController::class, 'user']);
+        Route::patch('/admin/users/{user}/role', [AdminController::class, 'updateRole']);
+        Route::post('/admin/users/{user}/reset-password', [AdminController::class, 'resetPassword']);
+
         Route::get('/invitations', [InvitationController::class, 'index']);
         Route::post('/invitations', [InvitationController::class, 'store']);
         Route::delete('/invitations/{invitation}', [InvitationController::class, 'destroy']);

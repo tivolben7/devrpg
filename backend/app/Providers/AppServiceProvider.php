@@ -17,6 +17,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Gate::define('manage-invitations', fn (User $user) => $user->isAdmin());
+        Gate::define('access-admin', fn (User $user) => $user->isAdmin());
 
         // Ссылка из письма ведёт на Vue-страницу восстановления пароля.
         ResetPassword::createUrlUsing(function (User $user, string $token) {

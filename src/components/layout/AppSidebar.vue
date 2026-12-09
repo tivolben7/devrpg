@@ -5,12 +5,14 @@ import Icon from '@/components/ui/Icon.vue'
 import ProgressBar from '@/components/ui/ProgressBar.vue'
 import { useSettingsStore } from '@/stores/settings'
 import { useProgressStore } from '@/stores/progress'
+import { useAuthStore } from '@/stores/auth'
 
 const props = defineProps<{ mobileOpen: boolean }>()
 const emit = defineEmits<{ close: [] }>()
 
 const settings = useSettingsStore()
 const progress = useProgressStore()
+const auth = useAuthStore()
 const route = useRoute()
 
 interface NavItem {
@@ -51,6 +53,7 @@ const groups = computed<NavGroup[]>(() => [
         icon: 'user',
         badge: progress.dueReviews.length || undefined,
       },
+      ...(auth.isAdmin ? [{ to: '/admin', label: 'Админ-панель', icon: 'shield' }] : []),
     ],
   },
 ])
