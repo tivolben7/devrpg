@@ -81,11 +81,11 @@ function onNavigate(): void {
         <span
           class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-accent to-accent-2 font-display text-sm font-black text-[var(--accent-contrast)] shadow-lg"
         >
-          DR
+          ФД
         </span>
         <span v-if="!collapsed" class="min-w-0">
-          <span class="block truncate font-display text-[13px] font-bold leading-tight text-ink">Developer RPG</span>
-          <span class="block text-[10px] font-semibold uppercase tracking-[0.22em] text-accent">Academy</span>
+          <span class="block truncate font-display text-[13px] font-bold leading-tight text-ink">фронтенд</span>
+          <span class="block text-[10px] font-semibold uppercase tracking-[0.22em] text-accent">для долбоебов</span>
         </span>
       </RouterLink>
       <button

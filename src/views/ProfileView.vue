@@ -181,7 +181,7 @@ async function onSyncNow(): Promise<void> {
         <div class="flex min-w-0 items-center gap-4">
           <div class="relative">
             <div class="flex h-20 w-20 items-center justify-center rounded-3xl bg-gradient-to-br from-accent-2 to-accent font-display text-2xl font-black text-white shadow-xl">
-              DR
+              ФД
             </div>
             <span class="absolute -bottom-1.5 -right-1.5 flex h-7 w-7 items-center justify-center rounded-xl border border-line bg-surface font-display text-xs font-bold text-xp">
               {{ progress.levelInfo.level }}

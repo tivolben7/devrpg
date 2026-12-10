@@ -56,7 +56,7 @@ onBeforeUnmount(() => {
         </RouterView>
       </main>
       <footer class="border-t border-line px-6 py-5 text-center text-[11px] text-ink-mute">
-        Developer RPG Academy · персональная академия frontend-разработчика · без AI, только знания и практика
+        фронтендДляДолбоебов · персональная академия frontend-разработчика · без AI, только знания и практика
       </footer>
     </div>
   </div>

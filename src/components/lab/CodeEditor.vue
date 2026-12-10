@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { basicSetup } from 'codemirror'
 import { EditorState, Compartment } from '@codemirror/state'
 import { EditorView, keymap } from '@codemirror/view'
@@ -10,7 +10,7 @@ import { css } from '@codemirror/lang-css'
 import { javascript } from '@codemirror/lang-javascript'
 import { json } from '@codemirror/lang-json'
 import { vue } from '@codemirror/lang-vue'
-import { abbreviationTracker, emmetConfig, EmmetKnownSyntax } from '@emmetio/codemirror6-plugin'
+import { abbreviationTracker, emmetConfig, EmmetKnownSyntax, expandAbbreviation } from '@emmetio/codemirror6-plugin'
 import type { Extension } from '@codemirror/state'
 
 const props = withDefaults(
@@ -29,6 +29,48 @@ let view: EditorView | null = null
 const languageCompartment = new Compartment()
 const emmetCompartment = new Compartment()
 const heightCompartment = new Compartment()
+
+const emmetEnabled = computed(() => ['html', 'tailwind', 'css'].includes(props.language))
+
+/** Быстрые клавиши для мобильных: физического Tab и спецсимволов там нет. */
+const quickKeys = [
+  { label: 'Tab', insert: '  ' },
+  { label: '⏎', insert: '\n' },
+  { label: '<', insert: '<' },
+  { label: '>', insert: '>' },
+  { label: '/', insert: '/' },
+  { label: '"', insert: '"' },
+  { label: "'", insert: "'" },
+  { label: '{', insert: '{}' },
+  { label: '(', insert: '()' },
+  { label: '[', insert: '[]' },
+  { label: '=', insert: '=' },
+  { label: ':', insert: ':' },
+  { label: ';', insert: ';' },
+  { label: '.', insert: '.' },
+  { label: '#', insert: '#' },
+  { label: '$', insert: '$' },
+  { label: '*', insert: '*' },
+  { label: '+', insert: '+' },
+  { label: '^', insert: '^' },
+]
+
+function insertSnippet(text: string): void {
+  if (!view) return
+  const { from, to } = view.state.selection.main
+  view.dispatch({
+    changes: { from, to, insert: text },
+    selection: { anchor: from + text.length },
+  })
+  view.focus()
+}
+
+/** Разворачивает текущее Emmet-сокращение без клавиши Tab (кнопка на мобильном). */
+function expandEmmet(): void {
+  if (!view) return
+  expandAbbreviation({ state: view.state, dispatch: (transaction) => view?.dispatch(transaction) })
+  view.focus()
+}
 
 /** Emmet работает в HTML и CSS: сокращение раскрывается по Tab. */
 function emmetExtension(language: string): Extension {
@@ -174,6 +216,27 @@ onBeforeUnmount(() => {
 <template>
   <div class="editor-shell overflow-hidden rounded-xl border border-line bg-[#0b1220]">
     <div ref="host" class="cm-host" />
+    <div class="emmet-bar flex md:hidden" role="toolbar" aria-label="Быстрые клавиши редактора">
+      <button
+        v-if="emmetEnabled"
+        type="button"
+        class="emmet-key emmet-expand"
+        aria-label="Развернуть Emmet-сокращение"
+        @click="expandEmmet"
+      >
+        Emmet ⇥
+      </button>
+      <button
+        v-for="key in quickKeys"
+        :key="key.label"
+        type="button"
+        class="emmet-key"
+        :aria-label="`Вставить ${key.label}`"
+        @click="insertSnippet(key.insert)"
+      >
+        {{ key.label }}
+      </button>
+    </div>
   </div>
 </template>
 
@@ -189,5 +252,41 @@ onBeforeUnmount(() => {
 }
 .editor-shell :deep(.cm-scroller) {
   overflow: auto;
+}
+
+.emmet-bar {
+  gap: 4px;
+  overflow-x: auto;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  background: #080e18;
+  padding: 6px;
+  scrollbar-width: none;
+}
+.emmet-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.emmet-key {
+  min-width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.05);
+  color: #cbd5e1;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1;
+  touch-action: manipulation;
+}
+.emmet-key:active {
+  background: rgba(255, 255, 255, 0.16);
+}
+.emmet-expand {
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  color: var(--accent);
+  font-weight: 700;
+  padding: 0 10px;
 }
 </style>

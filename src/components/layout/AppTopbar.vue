@@ -19,7 +19,7 @@ const route = useRoute()
 const searchOpen = ref(false)
 
 const section = computed(() => (route.meta.section as string | undefined) ?? 'Мир')
-const title = computed(() => (route.meta.title as string | undefined) ?? 'Developer RPG Academy')
+const title = computed(() => (route.meta.title as string | undefined) ?? 'фронтендДляДолбоебов')
 
 function onKeydown(event: KeyboardEvent): void {
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
@@ -112,7 +112,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
         class="ml-0.5 flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-accent-2 to-accent text-[11px] font-black text-white"
         :aria-label="auth.isAuthenticated ? 'Профиль разработчика' : 'Войти в аккаунт'"
       >
-        {{ auth.user ? auth.user.name.slice(0, 2).toUpperCase() : 'DR' }}
+        {{ auth.user ? auth.user.name.slice(0, 2).toUpperCase() : 'ФД' }}
       </RouterLink>
     </div>
   </header>

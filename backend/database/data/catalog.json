@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T11:23:41.904Z",
+  "generatedAt": "2026-12-10T13:02:49.411Z",
   "territories": [
     {
       "id": "html",
@@ -257,6 +257,33 @@
         },
         {
           "id": "html-a11y-q3",
+          "correct": 1,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "html-emmet",
+      "territoryId": "html",
+      "moduleId": "html-structure",
+      "title": "Emmet: разметка на скорости",
+      "xp": 40,
+      "skills": [
+        "html-emmet-skill"
+      ],
+      "quiz": [
+        {
+          "id": "html-emmet-q1",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "html-emmet-q2",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "html-emmet-q3",
           "correct": 1,
           "total": 4
         }
@@ -592,6 +619,61 @@
         },
         {
           "id": "css-variables-q3",
+          "correct": 1,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "css-color-typography",
+      "territoryId": "css",
+      "moduleId": "css-visual",
+      "title": "Цвет и типографика",
+      "xp": 60,
+      "skills": [
+        "css-color-skill",
+        "css-typography-skill"
+      ],
+      "quiz": [
+        {
+          "id": "css-color-typography-q1",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "css-color-typography-q2",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "css-color-typography-q3",
+          "correct": 1,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "css-backgrounds-borders",
+      "territoryId": "css",
+      "moduleId": "css-visual",
+      "title": "Фоны, градиенты и рамки",
+      "xp": 60,
+      "skills": [
+        "css-backgrounds-skill"
+      ],
+      "quiz": [
+        {
+          "id": "css-backgrounds-borders-q1",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "css-backgrounds-borders-q2",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "css-backgrounds-borders-q3",
           "correct": 1,
           "total": 4
         }
@@ -1087,6 +1169,196 @@
       ]
     },
     {
+      "id": "js-functions-basics",
+      "territoryId": "javascript",
+      "moduleId": "js-basics",
+      "title": "Функции: объявление и вызов",
+      "xp": 40,
+      "skills": [
+        "js-functions-basics-skill",
+        "js-functions-skill"
+      ],
+      "quiz": [
+        {
+          "id": "js-functions-basics-q1",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "js-functions-basics-q2",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "js-functions-basics-q3",
+          "correct": 0,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "js-functions-params",
+      "territoryId": "javascript",
+      "moduleId": "js-basics",
+      "title": "Параметры, аргументы и return",
+      "xp": 45,
+      "skills": [
+        "js-functions-params-skill",
+        "js-functions-skill"
+      ],
+      "quiz": [
+        {
+          "id": "js-functions-params-q1",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "js-functions-params-q2",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "js-functions-params-q3",
+          "correct": 0,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "js-functions-arrow",
+      "territoryId": "javascript",
+      "moduleId": "js-basics",
+      "title": "Стрелочные функции, колбэки и замыкания",
+      "xp": 50,
+      "skills": [
+        "js-functions-arrow-skill",
+        "js-functions-skill",
+        "js-closures-skill"
+      ],
+      "quiz": [
+        {
+          "id": "js-functions-arrow-q1",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "js-functions-arrow-q2",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "js-functions-arrow-q3",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "js-functions-arrow-q4",
+          "correct": 0,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "js-strings",
+      "territoryId": "javascript",
+      "moduleId": "js-data",
+      "title": "Строки: методы и шаблоны",
+      "xp": 45,
+      "skills": [
+        "js-strings-skill",
+        "js-variables-skill"
+      ],
+      "quiz": [
+        {
+          "id": "js-strings-q1",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "js-strings-q2",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "js-strings-q3",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "js-strings-q4",
+          "correct": 0,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "js-numbers",
+      "territoryId": "javascript",
+      "moduleId": "js-data",
+      "title": "Числа и Math",
+      "xp": 45,
+      "skills": [
+        "js-numbers-skill",
+        "js-operators-skill"
+      ],
+      "quiz": [
+        {
+          "id": "js-numbers-q1",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "js-numbers-q2",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "js-numbers-q3",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "js-numbers-q4",
+          "correct": 0,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "js-localstorage",
+      "territoryId": "javascript",
+      "moduleId": "js-basics",
+      "title": "localStorage и sessionStorage",
+      "xp": 50,
+      "skills": [
+        "js-storage-skill",
+        "js-errors-skill",
+        "js-objects-skill"
+      ],
+      "quiz": [
+        {
+          "id": "js-localstorage-q1",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "js-localstorage-q2",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "js-localstorage-q3",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "js-localstorage-q4",
+          "correct": 0,
+          "total": 4
+        }
+      ]
+    },
+    {
       "id": "tw-utility-first",
       "territoryId": "tailwind",
       "moduleId": "tw-mod-utility",
@@ -1389,6 +1661,124 @@
       ]
     },
     {
+      "id": "vue-local-node-npm",
+      "territoryId": "vue",
+      "moduleId": "vue-mod-reactivity",
+      "title": "Node.js и npm: зачем они нужны",
+      "xp": 50,
+      "skills": [
+        "vue-node-npm-skill"
+      ],
+      "quiz": [
+        {
+          "id": "vue-local-node-npm-q1",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "vue-local-node-npm-q2",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "vue-local-node-npm-q3",
+          "correct": 1,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "vue-local-vite",
+      "territoryId": "vue",
+      "moduleId": "vue-mod-reactivity",
+      "title": "Создаём Vue-проект через Vite",
+      "xp": 55,
+      "skills": [
+        "vue-vite-project-skill"
+      ],
+      "quiz": [
+        {
+          "id": "vue-local-vite-q1",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "vue-local-vite-q2",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "vue-local-vite-q3",
+          "correct": 1,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "vue-local-structure",
+      "territoryId": "vue",
+      "moduleId": "vue-mod-components",
+      "title": "Структура Vue-проекта",
+      "xp": 55,
+      "skills": [
+        "vue-project-structure-skill"
+      ],
+      "quiz": [
+        {
+          "id": "vue-local-structure-q1",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "vue-local-structure-q2",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "vue-local-structure-q3",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "vue-local-structure-q4",
+          "correct": 0,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "vue-local-workflow",
+      "territoryId": "vue",
+      "moduleId": "vue-mod-app",
+      "title": "Рабочий процесс разработчика",
+      "xp": 60,
+      "skills": [
+        "vue-dev-workflow-skill"
+      ],
+      "quiz": [
+        {
+          "id": "vue-local-workflow-q1",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "vue-local-workflow-q2",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "vue-local-workflow-q3",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "vue-local-workflow-q4",
+          "correct": 0,
+          "total": 4
+        }
+      ]
+    },
+    {
       "id": "vue-ref-reactive",
       "territoryId": "vue",
       "moduleId": "vue-mod-reactivity",
@@ -1450,6 +1840,60 @@
       ]
     },
     {
+      "id": "vue-directives-binding",
+      "territoryId": "vue",
+      "moduleId": "vue-mod-reactivity",
+      "title": "Директивы: интерполяция и v-bind",
+      "xp": 60,
+      "skills": [
+        "vue-template-directives-skill"
+      ],
+      "quiz": [
+        {
+          "id": "vue-directives-binding-q1",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "vue-directives-binding-q2",
+          "correct": 1,
+          "total": 4
+        },
+        {
+          "id": "vue-directives-binding-q3",
+          "correct": 0,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "vue-conditionals-lists",
+      "territoryId": "vue",
+      "moduleId": "vue-mod-reactivity",
+      "title": "v-if, v-show и v-for",
+      "xp": 60,
+      "skills": [
+        "vue-lists-conditionals-skill"
+      ],
+      "quiz": [
+        {
+          "id": "vue-conditionals-lists-q1",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "vue-conditionals-lists-q2",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "vue-conditionals-lists-q3",
+          "correct": 0,
+          "total": 4
+        }
+      ]
+    },
+    {
       "id": "vue-components-basics",
       "territoryId": "vue",
       "moduleId": "vue-mod-components",
@@ -1506,6 +1950,38 @@
         },
         {
           "id": "vue-slots-provide-q4",
+          "correct": 0,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "id": "vue-forms-model",
+      "territoryId": "vue",
+      "moduleId": "vue-mod-components",
+      "title": "v-model и формы",
+      "xp": 65,
+      "skills": [
+        "vue-forms-model-skill"
+      ],
+      "quiz": [
+        {
+          "id": "vue-forms-model-q1",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "vue-forms-model-q2",
+          "correct": 2,
+          "total": 4
+        },
+        {
+          "id": "vue-forms-model-q3",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "id": "vue-forms-model-q4",
           "correct": 0,
           "total": 4
         }
@@ -2556,6 +3032,63 @@
       ]
     },
     {
+      "id": "css-ex-typography-card",
+      "tech": "css",
+      "title": "Типографическая визитка",
+      "xp": 70,
+      "skills": [
+        "css-typography-skill",
+        "css-color-skill"
+      ],
+      "hints": 4,
+      "tests": [
+        {
+          "id": "t1",
+          "description": "Карточка существует"
+        },
+        {
+          "id": "t2",
+          "description": "В карточке достаточно абзацев"
+        },
+        {
+          "id": "t3",
+          "description": "Ширина ограничена"
+        },
+        {
+          "id": "t4",
+          "description": "Внутренние отступы"
+        },
+        {
+          "id": "t5",
+          "description": "Скруглённые углы"
+        },
+        {
+          "id": "t6",
+          "description": "Спокойный фон"
+        },
+        {
+          "id": "t7",
+          "description": "Тёмный текст"
+        },
+        {
+          "id": "t8",
+          "description": "Ярлык капсом"
+        },
+        {
+          "id": "t9",
+          "description": "Разрядка ярлыка"
+        },
+        {
+          "id": "t10",
+          "description": "Крупный заголовок"
+        },
+        {
+          "id": "t11",
+          "description": "Жирный заголовок"
+        }
+      ]
+    },
+    {
       "id": "js-ex-array-sum",
       "tech": "javascript",
       "title": "Сумма чисел массива",
@@ -2753,6 +3286,80 @@
         {
           "id": "t5",
           "description": "Порядок ответов и пользователей сохраняется"
+        }
+      ]
+    },
+    {
+      "id": "js-ex-text-stats",
+      "tech": "javascript",
+      "title": "Статистика текста",
+      "xp": 70,
+      "skills": [
+        "js-strings-skill",
+        "js-numbers-skill"
+      ],
+      "hints": 4,
+      "tests": [
+        {
+          "id": "t1",
+          "description": "Три слова разной длины"
+        },
+        {
+          "id": "t2",
+          "description": "Среднее округляется до одного знака"
+        },
+        {
+          "id": "t3",
+          "description": "Пустая строка"
+        },
+        {
+          "id": "t4",
+          "description": "Лишние пробелы не считаются словами"
+        },
+        {
+          "id": "t5",
+          "description": "При равенстве длин longest берёт первое слово"
+        },
+        {
+          "id": "t6",
+          "description": "Одно слово"
+        }
+      ]
+    },
+    {
+      "id": "js-ex-draft-storage",
+      "tech": "javascript",
+      "title": "Черновик настроек в localStorage",
+      "xp": 70,
+      "skills": [
+        "js-storage-skill",
+        "js-errors-skill"
+      ],
+      "hints": 4,
+      "tests": [
+        {
+          "id": "t1",
+          "description": "Пустое хранилище: основа — fallback"
+        },
+        {
+          "id": "t2",
+          "description": "Patch перекрывает свойство fallback"
+        },
+        {
+          "id": "t3",
+          "description": "Пустой patch сохраняет базу"
+        },
+        {
+          "id": "t4",
+          "description": "Массив сохраняется как JSON-значение"
+        },
+        {
+          "id": "t5",
+          "description": "Число внутри объекта не превращается в строку"
+        },
+        {
+          "id": "t6",
+          "description": "Базовые свойства fallback сохраняются"
         }
       ]
     },
@@ -3419,6 +4026,116 @@
       ]
     },
     {
+      "id": "vue-ex-todo-filter",
+      "tech": "vue",
+      "title": "Список задач с фильтром",
+      "xp": 100,
+      "skills": [
+        "vue-lists-conditionals-skill",
+        "vue-computed-skill"
+      ],
+      "hints": 4,
+      "tests": [
+        {
+          "id": "t1",
+          "description": "Контейнер приложения отрендерен"
+        },
+        {
+          "id": "t2",
+          "description": "Есть список задач"
+        },
+        {
+          "id": "t3",
+          "description": "Показаны все три задачи"
+        },
+        {
+          "id": "t4",
+          "description": "Выполненная задача помечена"
+        },
+        {
+          "id": "t5",
+          "description": "Счётчик оставшихся задач"
+        },
+        {
+          "id": "t6",
+          "description": "Клик по фильтру"
+        },
+        {
+          "id": "t7",
+          "description": "Фильтр спрятал выполненную задачу"
+        },
+        {
+          "id": "t8",
+          "description": "Клик по добавлению задачи"
+        },
+        {
+          "id": "t9",
+          "description": "Задача добавилась в отфильтрованный список"
+        },
+        {
+          "id": "t10",
+          "description": "Счётчик пересчитался"
+        },
+        {
+          "id": "t11",
+          "description": "Нет ошибок в консоли"
+        }
+      ]
+    },
+    {
+      "id": "vue-ex-form-validation",
+      "tech": "vue",
+      "title": "Форма регистрации с валидацией",
+      "xp": 110,
+      "skills": [
+        "vue-forms-model-skill",
+        "vue-computed-skill"
+      ],
+      "hints": 4,
+      "tests": [
+        {
+          "id": "t1",
+          "description": "Форма отрендерена"
+        },
+        {
+          "id": "t2",
+          "description": "В форме четыре поля"
+        },
+        {
+          "id": "t3",
+          "description": "Ошибка имени показана"
+        },
+        {
+          "id": "t4",
+          "description": "Ошибка пароля показана"
+        },
+        {
+          "id": "t5",
+          "description": "Кнопка отправки заблокирована на пустой форме"
+        },
+        {
+          "id": "t6",
+          "description": "Клик по заполнению примером"
+        },
+        {
+          "id": "t7",
+          "description": "Клик по отправке"
+        },
+        {
+          "id": "t8",
+          "description": "Появилось приветствие"
+        },
+        {
+          "id": "t9",
+          "description": "Приветствие содержит имя"
+        },
+        {
+          "id": "t10",
+          "description": "Нет ошибок в консоли"
+        }
+      ]
+    },
+    {
       "id": "vtw-ex-team-panel",
       "tech": "vue-tailwind",
       "title": "Панель команды с фильтром",
@@ -3687,6 +4404,14 @@
       "dependsOn": []
     },
     {
+      "id": "html-emmet-skill",
+      "tech": "html",
+      "name": "Emmet",
+      "dependsOn": [
+        "html-structure-skill"
+      ]
+    },
+    {
       "id": "html-semantics-skill",
       "tech": "html",
       "name": "Семантика",
@@ -3911,6 +4636,31 @@
       ]
     },
     {
+      "id": "css-color-skill",
+      "tech": "css",
+      "name": "Цвет и контраст",
+      "dependsOn": [
+        "css-units-skill"
+      ]
+    },
+    {
+      "id": "css-typography-skill",
+      "tech": "css",
+      "name": "Типографика",
+      "dependsOn": [
+        "css-box-model-skill",
+        "css-color-skill"
+      ]
+    },
+    {
+      "id": "css-backgrounds-skill",
+      "tech": "css",
+      "name": "Фоны и рамки",
+      "dependsOn": [
+        "css-box-model-skill"
+      ]
+    },
+    {
       "id": "js-variables-skill",
       "tech": "javascript",
       "name": "Переменные и типы",
@@ -4097,6 +4847,56 @@
       "dependsOn": [
         "js-functions-skill",
         "js-scope-skill"
+      ]
+    },
+    {
+      "id": "js-functions-basics-skill",
+      "tech": "javascript",
+      "name": "Функции: объявление и вызов",
+      "dependsOn": [
+        "js-variables-skill"
+      ]
+    },
+    {
+      "id": "js-functions-params-skill",
+      "tech": "javascript",
+      "name": "Параметры, аргументы и return",
+      "dependsOn": [
+        "js-functions-basics-skill"
+      ]
+    },
+    {
+      "id": "js-functions-arrow-skill",
+      "tech": "javascript",
+      "name": "Стрелочные функции и колбэки",
+      "dependsOn": [
+        "js-functions-params-skill",
+        "js-scope-skill"
+      ]
+    },
+    {
+      "id": "js-strings-skill",
+      "tech": "javascript",
+      "name": "Строки и шаблоны",
+      "dependsOn": [
+        "js-variables-skill"
+      ]
+    },
+    {
+      "id": "js-numbers-skill",
+      "tech": "javascript",
+      "name": "Числа и Math",
+      "dependsOn": [
+        "js-operators-skill"
+      ]
+    },
+    {
+      "id": "js-storage-skill",
+      "tech": "javascript",
+      "name": "Браузерное хранилище",
+      "dependsOn": [
+        "js-objects-skill",
+        "js-errors-skill"
       ]
     },
     {
@@ -4435,6 +5235,62 @@
         "vue-api-fetching-skill",
         "vue-pinia-basics-skill",
         "vue-router-guards-skill"
+      ]
+    },
+    {
+      "id": "vue-template-directives-skill",
+      "tech": "vue",
+      "name": "Директивы шаблона",
+      "dependsOn": [
+        "vue-basics-skill"
+      ]
+    },
+    {
+      "id": "vue-lists-conditionals-skill",
+      "tech": "vue",
+      "name": "Условия и списки",
+      "dependsOn": [
+        "vue-template-directives-skill"
+      ]
+    },
+    {
+      "id": "vue-forms-model-skill",
+      "tech": "vue",
+      "name": "Формы и v-model",
+      "dependsOn": [
+        "vue-template-directives-skill",
+        "vue-components-skill"
+      ]
+    },
+    {
+      "id": "vue-node-npm-skill",
+      "tech": "vue",
+      "name": "Node.js и npm",
+      "dependsOn": []
+    },
+    {
+      "id": "vue-vite-project-skill",
+      "tech": "vue",
+      "name": "Vite-проект",
+      "dependsOn": [
+        "vue-node-npm-skill"
+      ]
+    },
+    {
+      "id": "vue-project-structure-skill",
+      "tech": "vue",
+      "name": "Структура Vue-проекта",
+      "dependsOn": [
+        "vue-vite-project-skill"
+      ]
+    },
+    {
+      "id": "vue-dev-workflow-skill",
+      "tech": "vue",
+      "name": "Рабочий процесс разработчика",
+      "dependsOn": [
+        "vue-project-structure-skill",
+        "vue-basics-skill"
       ]
     },
     {
@@ -4836,6 +5692,168 @@
         },
         {
           "id": "router-5",
+          "skills": []
+        }
+      ]
+    },
+    {
+      "id": "project-business-card",
+      "title": "Личная визитка разработчика",
+      "xp": 60,
+      "stages": [
+        {
+          "id": "business-card-1",
+          "skills": []
+        }
+      ]
+    },
+    {
+      "id": "project-product-card",
+      "title": "Карточка товара",
+      "xp": 80,
+      "stages": [
+        {
+          "id": "product-card-1",
+          "skills": []
+        },
+        {
+          "id": "product-card-2",
+          "skills": []
+        }
+      ]
+    },
+    {
+      "id": "project-navbar",
+      "title": "Навигационная панель сайта",
+      "xp": 100,
+      "stages": [
+        {
+          "id": "navbar-1",
+          "skills": []
+        },
+        {
+          "id": "navbar-2",
+          "skills": []
+        }
+      ]
+    },
+    {
+      "id": "project-signup-form",
+      "title": "Форма регистрации с валидацией",
+      "xp": 120,
+      "stages": [
+        {
+          "id": "signup-form-1",
+          "skills": []
+        },
+        {
+          "id": "signup-form-2",
+          "skills": []
+        }
+      ]
+    },
+    {
+      "id": "project-modal",
+      "title": "Модальное окно",
+      "xp": 120,
+      "stages": [
+        {
+          "id": "modal-1",
+          "skills": []
+        },
+        {
+          "id": "modal-2",
+          "skills": []
+        }
+      ]
+    },
+    {
+      "id": "project-gallery",
+      "title": "Интерактивная галерея",
+      "xp": 150,
+      "stages": [
+        {
+          "id": "gallery-1",
+          "skills": []
+        },
+        {
+          "id": "gallery-2",
+          "skills": []
+        },
+        {
+          "id": "gallery-3",
+          "skills": []
+        }
+      ]
+    },
+    {
+      "id": "project-counter",
+      "title": "Счётчик на Vue",
+      "xp": 80,
+      "stages": [
+        {
+          "id": "counter-1",
+          "skills": []
+        }
+      ]
+    },
+    {
+      "id": "project-notes",
+      "title": "Менеджер заметок",
+      "xp": 180,
+      "stages": [
+        {
+          "id": "notes-1",
+          "skills": []
+        },
+        {
+          "id": "notes-2",
+          "skills": []
+        },
+        {
+          "id": "notes-3",
+          "skills": []
+        }
+      ]
+    },
+    {
+      "id": "project-expenses",
+      "title": "Учёт расходов",
+      "xp": 200,
+      "stages": [
+        {
+          "id": "expenses-1",
+          "skills": []
+        },
+        {
+          "id": "expenses-2",
+          "skills": []
+        },
+        {
+          "id": "expenses-3",
+          "skills": []
+        }
+      ]
+    },
+    {
+      "id": "project-shop-api",
+      "title": "Магазин с внешним API",
+      "xp": 300,
+      "stages": [
+        {
+          "id": "shop-api-1",
+          "skills": []
+        },
+        {
+          "id": "shop-api-2",
+          "skills": []
+        },
+        {
+          "id": "shop-api-3",
+          "skills": []
+        },
+        {
+          "id": "shop-api-4",
           "skills": []
         }
       ]
