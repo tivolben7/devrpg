@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
 import { api, ApiError } from '@/lib/api'
-import { clearQueue, dropForeignOperations, onEnqueue, readQueue, removeOperations, setSyncEnabled, setSyncUser } from '@/lib/sync-queue'
+import { clearQueue, dropForeignOperations, enqueue, onEnqueue, readQueue, removeOperations, setSyncEnabled, setSyncUser } from '@/lib/sync-queue'
 import { readStorage, writeStorage } from '@/lib/storage'
 import { useAuthStore } from './auth'
 import { useProgressStore, type ServerSnapshot } from './progress'
@@ -121,6 +121,8 @@ export const useSyncStore = defineStore('sync', () => {
       dropForeignOperations(auth.user.id)
       refreshPending()
     }
+    // Сначала применяем очередь (например, отложенный сброс), потом читаем сервер.
+    if (readQueue().length) await flush()
     try {
       const server = await api<ServerSnapshot>('/progress')
       const serverEmpty =
@@ -155,6 +157,30 @@ export const useSyncStore = defineStore('sync', () => {
     const snapshot = await api<ServerSnapshot>('/sync/pull')
     applySnapshot(snapshot)
     status.value = 'synced'
+  }
+
+  /**
+   * Полный сброс: очищает очередь, локальный кеш и серверный прогресс.
+   * Без серверной части прогресс возвращался бы после перезагрузки страницы.
+   */
+  async function resetEverything(): Promise<{ ok: boolean; message: string }> {
+    window.clearTimeout(timer)
+    clearQueue()
+    refreshPending()
+    progress.resetProgress()
+
+    if (!auth.isAuthenticated) {
+      return { ok: true, message: 'Локальный прогресс сброшен.' }
+    }
+
+    try {
+      const snapshot = await api<ServerSnapshot>('/progress', { method: 'DELETE' })
+      applySnapshot(snapshot)
+      return { ok: true, message: 'Прогресс сброшен на сервере и на всех устройствах.' }
+    } catch {
+      enqueue('progress.reset', {})
+      return { ok: false, message: 'Нет связи с сервером: сброс применится при следующей синхронизации.' }
+    }
   }
 
   function afterLogout(): void {
@@ -195,6 +221,7 @@ export const useSyncStore = defineStore('sync', () => {
     afterLogin,
     afterLogout,
     pull,
+    resetEverything,
     schedule,
     refreshPending,
     onOnline,

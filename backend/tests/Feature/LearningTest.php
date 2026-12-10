@@ -160,6 +160,28 @@ class LearningTest extends TestCase
         $this->assertSame(1, $user->achievements()->count());
     }
 
+    public function test_progress_reset_clears_learning_data_but_keeps_account(): void
+    {
+        $user = $this->member(['role' => 'admin']);
+        Sanctum::actingAs($user);
+
+        $this->postJson('/api/lessons/html-document/complete')->assertOk();
+        $this->postJson('/api/projects/project-catalog/stages/catalog-1/complete')->assertOk();
+        $this->assertGreaterThan(0, $this->xpOf($user));
+
+        $this->deleteJson('/api/progress')->assertOk()->assertJsonPath('xp', 0);
+
+        $this->assertSame(0, $this->xpOf($user));
+        $this->assertSame(0, LessonCompletion::where('user_id', $user->id)->count());
+        $this->assertSame(0, \App\Models\UserAchievement::where('user_id', $user->id)->count());
+        $this->assertSame(0, \App\Models\ProjectProgress::where('user_id', $user->id)->count());
+        $this->assertSame('admin', $user->fresh()->role);
+
+        $snapshot = $this->getJson('/api/progress')->assertOk()->json();
+        $this->assertSame([], $snapshot['completedLessons']);
+        $this->assertSame(0, $snapshot['xp']);
+    }
+
     public function test_project_stage_is_validated_against_catalog(): void
     {
         $user = $this->member();

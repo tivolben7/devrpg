@@ -31,6 +31,7 @@ const auth = useAuthStore()
 const sync = useSyncStore()
 const router = useRouter()
 const resetOpen = ref(false)
+const resetMessage = ref('')
 const diagnosticOpen = ref(false)
 const diagnosticFlow = ref<InstanceType<typeof DiagnosticFlow> | null>(null)
 
@@ -155,9 +156,10 @@ const projectStats = computed(() => {
 
 const masteredSkills = computed(() => Object.values(progress.skills).filter((skill) => skill.level >= 2).length)
 
-function resetProgress(): void {
-  progress.resetProgress()
+async function resetProgress(): Promise<void> {
+  const result = await sync.resetEverything()
   resetOpen.value = false
+  resetMessage.value = result.message
 }
 
 async function onLogout(): Promise<void> {
@@ -485,6 +487,9 @@ async function onSyncNow(): Promise<void> {
               <Icon name="reset" :size="13" />
               Сбросить прогресс
             </button>
+            <p v-if="resetMessage" class="rounded-lg border border-line bg-surface-2 px-2.5 py-2 text-[10px] leading-relaxed text-ink-soft">
+              {{ resetMessage }}
+            </p>
             <p class="text-[10px] leading-relaxed text-ink-mute">
               Прогресс хранится локально в браузере. Никакие данные не отправляются на сервер.
             </p>
@@ -539,7 +544,7 @@ async function onSyncNow(): Promise<void> {
     <BaseModal
       :open="resetOpen"
       title="Сбросить весь прогресс?"
-      subtitle="Это удалит XP, навыки, историю, заметки и достижения. Действие необратимо."
+      subtitle="Это удалит XP, навыки, историю, заметки и достижения на сервере и на всех устройствах. Действие необратимо."
       max-width="440px"
       @close="resetOpen = false"
     >

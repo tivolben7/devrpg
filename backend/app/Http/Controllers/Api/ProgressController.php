@@ -35,4 +35,10 @@ class ProgressController extends Controller
             'progress' => $this->progress->snapshot($request->user()->fresh()),
         ]);
     }
+
+    /** Полный сброс прогресса: и на сервере, иначе он вернётся после перезагрузки. */
+    public function reset(Request $request): JsonResponse
+    {
+        return response()->json($this->progress->reset($request->user()));
+    }
 }

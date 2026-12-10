@@ -29,6 +29,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/auth/me', [AuthController::class, 'me']);
 
     Route::get('/progress', [ProgressController::class, 'show']);
+    Route::delete('/progress', [ProgressController::class, 'reset']);
     Route::post('/progress/import', [ProgressController::class, 'import']);
 
     Route::post('/sync/push', [SyncController::class, 'push']);

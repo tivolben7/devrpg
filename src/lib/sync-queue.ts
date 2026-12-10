@@ -15,6 +15,7 @@ export type SyncOperationType =
   | 'onboarding.complete'
   | 'settings.update'
   | 'profile.update'
+  | 'progress.reset'
 
 export interface QueuedOperation {
   clientId: string

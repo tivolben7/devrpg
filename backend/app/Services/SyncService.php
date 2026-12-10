@@ -113,6 +113,7 @@ class SyncService
             'onboarding.complete' => $this->onboarding->complete($user, (string) ($payload['goal'] ?? 'from-zero')),
             'settings.update' => $this->profile->updateSettings($user, $payload),
             'profile.update' => $this->profile->updateProfile($user, $payload),
+            'progress.reset' => $this->progress->reset($user),
             default => throw ValidationException::withMessages(['type' => "Неизвестный тип операции: {$type}" ]),
         };
     }

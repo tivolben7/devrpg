@@ -95,7 +95,25 @@ class SyncTest extends TestCase
 
         $snapshot = $this->getJson('/api/progress')->json();
         $this->assertArrayHasKey('html-document', $snapshot['reviews']);
-        $this->assertArrayHasKey('html-document', $snapshot['reviews']);
         $this->assertSame(15, \App\Models\ActivityEntry::where('user_id', $user->id)->where('type', 'review')->sum('xp'));
+    }
+
+    public function test_reset_operation_clears_server_progress(): void
+    {
+        $user = $this->member();
+        Sanctum::actingAs($user);
+
+        $this->postJson('/api/sync/push', ['operations' => [
+            ['client_id' => 'lesson-1', 'type' => 'lesson.complete', 'payload' => ['lessonId' => 'html-document']],
+            ['client_id' => 'reset-1', 'type' => 'progress.reset', 'payload' => []],
+        ]])->assertOk();
+
+        $this->assertSame(0, $this->xpOf($user));
+        $this->assertSame(0, \App\Models\LessonCompletion::where('user_id', $user->id)->count());
+
+        // Повторная отправка той же операции идемпотентна.
+        $this->postJson('/api/sync/push', ['operations' => [
+            ['client_id' => 'reset-1', 'type' => 'progress.reset', 'payload' => []],
+        ]])->assertOk();
     }
 }

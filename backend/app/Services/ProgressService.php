@@ -4,12 +4,22 @@ namespace App\Services;
 
 use App\Models\ActivityEntry;
 use App\Models\LearningProgress;
+use App\Models\LessonCompletion;
 use App\Models\Profile;
+use App\Models\QuizResult;
+use App\Models\ExerciseAttempt;
+use App\Models\HintUsage;
+use App\Models\Review;
 use App\Models\User;
 use App\Models\UserAchievement;
 use App\Models\UserExperience;
+use App\Models\UserFavorite;
+use App\Models\UserNote;
+use App\Models\UserSkill;
 use App\Models\UserSetting;
+use App\Models\ProjectProgress;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
 
 class ProgressService
 {
@@ -148,5 +158,43 @@ class ProgressService
             ],
             'serverTime' => Carbon::now()->toIso8601String(),
         ];
+    }
+
+    /**
+     * Полный сброс учебного прогресса пользователя на сервере.
+     * Аккаунт, настройки и профиль сохраняются; история sync_operations остаётся
+     * для защиты от повторного применения старых операций.
+     */
+    public function reset(User $user): array
+    {
+        DB::transaction(function () use ($user) {
+            LessonCompletion::where('user_id', $user->id)->delete();
+            QuizResult::where('user_id', $user->id)->delete();
+            ExerciseAttempt::where('user_id', $user->id)->delete();
+            HintUsage::where('user_id', $user->id)->delete();
+            UserSkill::where('user_id', $user->id)->delete();
+            UserAchievement::where('user_id', $user->id)->delete();
+            ProjectProgress::where('user_id', $user->id)->delete();
+            Review::where('user_id', $user->id)->delete();
+            UserNote::where('user_id', $user->id)->delete();
+            UserFavorite::where('user_id', $user->id)->delete();
+            ActivityEntry::where('user_id', $user->id)->delete();
+
+            $progress = LearningProgress::firstOrCreate(['user_id' => $user->id]);
+            $progress->fill([
+                'streak_count' => 0,
+                'streak_best' => 0,
+                'streak_last_day' => null,
+                'onboarding_completed' => false,
+                'onboarding_goal' => null,
+                'diagnostics' => null,
+                'lesson_positions' => null,
+            ])->save();
+
+            $experience = UserExperience::firstOrCreate(['user_id' => $user->id], ['xp' => 0, 'level' => 1]);
+            $experience->fill(['xp' => 0, 'level' => 1])->save();
+        });
+
+        return $this->snapshot($user->fresh());
     }
 }
